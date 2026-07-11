@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sergi Lara Alonso | Cybersecurity Analyst</title>
+<title>Sergi Lara Alonso | Cybersecurity Analyst & Founder @ Sentinel Globe</title>
+<meta name="description" content="Portfolio de Sergi Lara Alonso — Analista de Ciberseguridad especializado en SOC, SIEM, EDR e Incident Response. Fundador de Sentinel Globe, plataforma de Threat Intelligence en tiempo real. Barcelona.">
+<meta property="og:title" content="Sergi Lara Alonso — Cybersecurity Analyst 🛡️">
+<meta property="og:description" content="SOC · SIEM · EDR · Threat Intelligence · Founder @ Sentinel Globe · CCNA · Qualys · C1 English. Portfolio interactivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sergilara7.github.io/portafolio/">
+<meta name="theme-color" content="#050a0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -23,6 +30,8 @@
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior: smooth; }
+  ::selection { background: rgba(0,255,136,0.25); color:#fff; }
+  section[id] { scroll-margin-top: 70px; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -30,70 +39,83 @@
     font-weight: 300;
     overflow-x: hidden;
   }
-
-  /* SCANLINE OVERLAY */
   body::before {
-    content:'';
-    position:fixed;
-    inset:0;
+    content:''; position:fixed; inset:0;
     background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,136,0.015) 2px, rgba(0,255,136,0.015) 4px);
-    pointer-events:none;
-    z-index:9999;
+    pointer-events:none; z-index:9990;
   }
-
-  /* GRID BG */
   body::after {
-    content:'';
-    position:fixed;
-    inset:0;
+    content:''; position:fixed; inset:0;
     background-image:
       linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
     background-size: 60px 60px;
-    pointer-events:none;
-    z-index:0;
+    pointer-events:none; z-index:0;
   }
 
-  /* NAV */
+  /* ============ BOOT SCREEN ============ */
+  #boot {
+    position:fixed; inset:0; z-index:10000;
+    background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:opacity 0.5s;
+  }
+  #boot.done { opacity:0; pointer-events:none; }
+  .boot-inner { width:min(600px, 88vw); }
+  #bootlines {
+    font-family:'Share Tech Mono', monospace;
+    font-size:clamp(0.7rem, 2.4vw, 0.9rem);
+    color:var(--text2);
+    line-height:2;
+    white-space:pre-wrap;
+    min-height:12em;
+  }
+  #bootlines .ok { color:var(--green); }
+  #bootlines .granted { color:var(--cyan); font-size:1.05em; }
+  .boot-skip {
+    margin-top:1.5rem;
+    font-family:'Share Tech Mono', monospace;
+    font-size:0.65rem;
+    color:var(--text2);
+    letter-spacing:2px;
+    opacity:0.5;
+    animation: blink 2s infinite;
+  }
+
+  /* ============ SCROLL PROGRESS ============ */
+  #progress {
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--green), var(--cyan));
+    z-index:9999;
+    box-shadow:0 0 10px rgba(0,255,136,0.5);
+  }
+
+  /* ============ NAV ============ */
   nav {
-    position: fixed;
-    top:0; left:0; right:0;
-    z-index: 100;
+    position: fixed; top:0; left:0; right:0; z-index: 9000;
     background: rgba(5,10,14,0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     height: 60px;
   }
   .nav-logo {
     font-family: 'Share Tech Mono', monospace;
-    color: var(--green);
-    font-size: 1rem;
-    letter-spacing: 2px;
+    color: var(--green); font-size: 1rem; letter-spacing: 2px;
   }
   .nav-logo span { color: var(--cyan); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; }
   .nav-links a {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--text2);
-    text-decoration: none;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color 0.3s;
-    position: relative;
+    font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 0.82rem;
+    color: var(--text2); text-decoration: none;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.3s; position: relative;
   }
   .nav-links a::after {
-    content:'';
-    position:absolute;
-    bottom:-4px; left:0;
-    width:0; height:1px;
-    background: var(--green);
-    transition: width 0.3s;
+    content:''; position:absolute; bottom:-4px; left:0;
+    width:0; height:1px; background: var(--green); transition: width 0.3s;
   }
   .nav-links a:hover { color: var(--green); }
   .nav-links a:hover::after { width:100%; }
@@ -103,713 +125,509 @@
     font-size:0.7rem; color: var(--dark-green);
   }
   .status-dot {
-    width:8px; height:8px;
-    border-radius:50%;
-    background: var(--green);
-    animation: blink 1.5s infinite;
+    width:8px; height:8px; border-radius:50%;
+    background: var(--green); animation: blink 1.5s infinite;
   }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .nav-burger {
+    display:none; background:none; border:1px solid var(--border);
+    color:var(--green); font-size:1.2rem; padding:4px 12px;
+    border-radius:3px; cursor:pointer; font-family:'Share Tech Mono',monospace;
+  }
+  #mmenu {
+    position:fixed; inset:0; z-index:9500;
+    background:rgba(5,10,14,0.98); backdrop-filter:blur(10px);
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem;
+  }
+  #mmenu.open { display:flex; }
+  #mmenu a {
+    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.3rem;
+    color:var(--text); text-decoration:none; letter-spacing:2px; text-transform:uppercase;
+  }
+  #mmenu a:active, #mmenu a:hover { color:var(--green); }
+  #mmenu .mclose {
+    position:absolute; top:18px; right:24px;
+    font-size:1.6rem; color:var(--green); background:none; border:none; cursor:pointer;
+  }
 
-  /* SECTIONS */
   section { position: relative; z-index: 1; }
 
-  /* HERO */
+  /* ============ HERO ============ */
   #hero {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 6vw 40px;
-    position: relative;
-    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 90px 6vw 40px;
+    position: relative; overflow: hidden;
   }
+  #matrix {
+    position:absolute; inset:0; z-index:0; opacity:0.14; pointer-events:none;
+  }
+  .hero-inner { position:relative; z-index:2; }
   .hero-glitch {
-    position:absolute;
-    top:10%; right:5%;
-    width:400px; height:400px;
-    border-radius:50%;
+    position:absolute; top:10%; right:5%;
+    width:400px; height:400px; border-radius:50%;
     background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
     animation: pulse 4s ease-in-out infinite;
+    z-index:1;
   }
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
   .hero-badge {
     display:inline-flex; align-items:center; gap:8px;
     background: rgba(0,255,136,0.08);
-    border: 1px solid var(--border);
-    border-radius: 2px;
+    border: 1px solid var(--border); border-radius: 2px;
     padding: 6px 16px;
     font-family:'Share Tech Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--green);
-    letter-spacing: 2px;
-    margin-bottom: 2rem;
-    width: fit-content;
+    font-size: 0.72rem; color: var(--green); letter-spacing: 2px;
+    margin-bottom: 2rem; width: fit-content;
   }
   .hero-name {
-    font-family: 'Exo 2', sans-serif;
-    font-weight: 900;
-    font-size: clamp(3rem, 8vw, 7rem);
-    line-height: 0.95;
-    letter-spacing: -2px;
-    color: #fff;
+    font-family: 'Exo 2', sans-serif; font-weight: 900;
+    font-size: clamp(2.6rem, 8vw, 7rem);
+    line-height: 0.95; letter-spacing: -2px; color: #fff;
     margin-bottom: 0.5rem;
   }
   .hero-name .accent { color: var(--green); }
+  .glitch { position:relative; display:inline-block; }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position:absolute; left:0; top:0; width:100%;
+    overflow:hidden; pointer-events:none;
+  }
+  .glitch::before {
+    color:var(--cyan); z-index:-1;
+    clip-path: inset(20% 0 45% 0);
+    animation: glitchA 3.5s infinite steps(1);
+  }
+  .glitch::after {
+    color:var(--red); z-index:-2;
+    clip-path: inset(60% 0 15% 0);
+    animation: glitchB 4.2s infinite steps(1);
+  }
+  @keyframes glitchA {
+    0%,93%,100% { transform:translate(0); opacity:0; }
+    94% { transform:translate(-4px,2px); opacity:0.75; }
+    96% { transform:translate(3px,-1px); opacity:0.75; }
+    98% { transform:translate(-2px,1px); opacity:0; }
+  }
+  @keyframes glitchB {
+    0%,91%,100% { transform:translate(0); opacity:0; }
+    92% { transform:translate(4px,-2px); opacity:0.6; }
+    95% { transform:translate(-3px,2px); opacity:0.6; }
+    97% { transform:translate(2px,-1px); opacity:0; }
+  }
   .hero-title {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 300;
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    color: var(--cyan);
-    letter-spacing: 4px;
-    text-transform: uppercase;
+    font-family: 'Rajdhani', sans-serif; font-weight: 300;
+    font-size: clamp(1rem, 2.5vw, 1.7rem);
+    color: var(--cyan); letter-spacing: 3px; text-transform: uppercase;
     margin-bottom: 2rem;
   }
   .hero-terminal {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    background: rgba(13,26,36,0.85);
+    border: 1px solid var(--border); border-radius: 4px;
     padding: 1.2rem 1.5rem;
     font-family: 'Share Tech Mono', monospace;
-    font-size: 0.85rem;
+    font-size: clamp(0.72rem, 1.8vw, 0.85rem);
     color: var(--text);
-    max-width: 680px;
+    max-width: 720px;
     margin-bottom: 2.5rem;
     line-height: 1.9;
+    min-height: 190px;
   }
   .hero-terminal .prompt { color: var(--green); }
   .hero-terminal .cmd { color: var(--cyan); }
   .hero-terminal .output { color: var(--text2); padding-left:1rem; }
   .cursor {
-    display:inline-block;
-    width:8px; height:14px;
-    background: var(--green);
-    animation: blink 1s infinite;
+    display:inline-block; width:8px; height:14px;
+    background: var(--green); animation: blink 1s infinite;
     vertical-align: middle;
   }
   .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; }
   .btn-primary {
     display:inline-flex; align-items:center; gap:8px;
-    background: var(--green);
-    color: #050a0e;
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:0.9rem;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    padding:12px 28px;
-    border:none; border-radius:2px;
-    cursor:pointer; text-decoration:none;
-    transition: all 0.3s;
+    background: var(--green); color: #050a0e;
+    font-family:'Rajdhani', sans-serif; font-weight:700; font-size:0.9rem;
+    letter-spacing:2px; text-transform:uppercase;
+    padding:12px 28px; border:none; border-radius:2px;
+    cursor:pointer; text-decoration:none; transition: all 0.3s;
   }
-  .btn-primary:hover { background:#fff; transform:translateY(-2px); }
+  .btn-primary:hover { background:#fff; transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,255,136,0.25); }
   .btn-secondary {
     display:inline-flex; align-items:center; gap:8px;
-    background: transparent;
-    color: var(--cyan);
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:0.9rem;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    padding:11px 28px;
-    border:1px solid var(--cyan);
-    border-radius:2px;
-    cursor:pointer; text-decoration:none;
-    transition: all 0.3s;
+    background: transparent; color: var(--cyan);
+    font-family:'Rajdhani', sans-serif; font-weight:700; font-size:0.9rem;
+    letter-spacing:2px; text-transform:uppercase;
+    padding:11px 28px; border:1px solid var(--cyan); border-radius:2px;
+    cursor:pointer; text-decoration:none; transition: all 0.3s;
   }
   .btn-secondary:hover { background: rgba(0,229,255,0.1); transform:translateY(-2px); }
   .hero-stats {
-    position:absolute;
-    right:6vw; bottom:10%;
-    display:flex; flex-direction:column; gap:1.5rem;
+    position:absolute; right:6vw; bottom:12%;
+    display:flex; flex-direction:column; gap:1.5rem; z-index:2;
   }
-  .stat-item {
-    text-align:right;
-    border-right:2px solid var(--green);
-    padding-right:1rem;
+  .stat-item { text-align:right; border-right:2px solid var(--green); padding-right:1rem; }
+  .stat-num { font-family:'Exo 2', sans-serif; font-weight:900; font-size:2rem; color:#fff; line-height:1; }
+  .stat-label { font-family:'Share Tech Mono', monospace; font-size:0.65rem; color:var(--text2); letter-spacing:1px; }
+  .scroll-hint {
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    color:var(--green); font-size:1.3rem; z-index:2;
+    animation: bounce 2s infinite; text-decoration:none; opacity:0.7;
   }
-  .stat-num {
-    font-family:'Exo 2', sans-serif;
-    font-weight:900;
-    font-size:2rem;
-    color:#fff;
-    line-height:1;
-  }
-  .stat-label {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--text2);
-    letter-spacing:1px;
-  }
+  @keyframes bounce { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,8px)} }
 
-  /* SECTION STYLE */
-  .section-header {
-    margin-bottom:3rem;
-    display:flex; align-items:center; gap:1.5rem;
-  }
-  .section-num {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.7rem;
-    color:var(--green);
-    letter-spacing:2px;
-  }
-  .section-line {
-    flex:1; height:1px;
-    background: linear-gradient(90deg, var(--border), transparent);
-  }
+  /* ============ SECTION STYLE ============ */
+  .section-header { margin-bottom:3rem; display:flex; align-items:center; gap:1.5rem; }
+  .section-num { font-family:'Share Tech Mono', monospace; font-size:0.7rem; color:var(--green); letter-spacing:2px; }
+  .section-line { flex:1; height:1px; background: linear-gradient(90deg, var(--border), transparent); }
   .section-title {
-    font-family:'Exo 2', sans-serif;
-    font-weight:700;
-    font-size:clamp(1.8rem,4vw,2.8rem);
-    color:#fff;
-    letter-spacing:-1px;
-    line-height:1;
+    font-family:'Exo 2', sans-serif; font-weight:700;
+    font-size:clamp(1.8rem,4vw,2.8rem); color:#fff; letter-spacing:-1px; line-height:1;
   }
   .section-title .accent { color:var(--green); }
-  .section-sub {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.75rem;
-    color:var(--text2);
-    letter-spacing:2px;
-    margin-top:0.5rem;
-  }
+  .section-sub { font-family:'Share Tech Mono', monospace; font-size:0.75rem; color:var(--text2); letter-spacing:2px; margin-top:0.5rem; }
 
-  /* ABOUT */
+  /* ============ ABOUT ============ */
   #about {
     padding: 100px 6vw;
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items:center;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items:center;
   }
-  .about-photo-frame {
-    position:relative;
-  }
+  .about-photo-frame { position:relative; }
   .about-photo-frame::before {
-    content:'';
-    position:absolute;
-    top:-12px; left:-12px;
-    right:12px; bottom:12px;
-    border:1px solid var(--green);
-    border-radius:4px;
-    opacity:0.4;
+    content:''; position:absolute; top:-12px; left:-12px; right:12px; bottom:12px;
+    border:1px solid var(--green); border-radius:4px; opacity:0.4;
   }
   .about-photo-frame::after {
-    content:'';
-    position:absolute;
-    top:12px; left:12px;
-    right:-12px; bottom:-12px;
-    border:1px solid var(--cyan);
-    border-radius:4px;
-    opacity:0.2;
+    content:''; position:absolute; top:12px; left:12px; right:-12px; bottom:-12px;
+    border:1px solid var(--cyan); border-radius:4px; opacity:0.2;
   }
   .about-img-placeholder {
-    width:100%;
-    aspect-ratio:3/4;
+    width:100%; aspect-ratio:3/4;
     background: linear-gradient(135deg, var(--bg3), var(--card));
-    border:1px solid var(--border);
-    border-radius:4px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:1rem;
-    position:relative;
-    overflow:hidden;
+    border:1px solid var(--border); border-radius:4px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1rem; position:relative; overflow:hidden;
   }
   .about-img-placeholder .initials {
-    font-family:'Exo 2', sans-serif;
-    font-weight:900;
-    font-size:5rem;
-    color:rgba(0,255,136,0.15);
-    letter-spacing:-3px;
+    font-family:'Exo 2', sans-serif; font-weight:900;
+    font-size:5rem; color:rgba(0,255,136,0.15); letter-spacing:-3px;
   }
-  .about-img-placeholder .id-text {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.7rem;
-    color:var(--text2);
-    letter-spacing:3px;
-  }
+  .about-img-placeholder .id-text { font-family:'Share Tech Mono', monospace; font-size:0.7rem; color:var(--text2); letter-spacing:3px; }
   .scan-line {
-    position:absolute;
-    width:100%; height:2px;
+    position:absolute; width:100%; height:2px;
     background:linear-gradient(90deg, transparent, rgba(0,255,136,0.4), transparent);
     animation:scan 3s linear infinite;
   }
   @keyframes scan { from{top:0} to{top:100%} }
-  .about-content { }
-  .about-text {
-    font-size:1rem;
-    line-height:1.8;
-    color:var(--text2);
-    margin-bottom:1.5rem;
-  }
+  .about-text { font-size:1rem; line-height:1.8; color:var(--text2); margin-bottom:1.5rem; }
   .about-text strong { color:var(--text); font-weight:600; }
   .about-highlight {
-    background: var(--bg3);
-    border-left:3px solid var(--green);
+    background: var(--bg3); border-left:3px solid var(--green);
     padding:1rem 1.5rem;
-    font-family:'Rajdhani', sans-serif;
-    font-size:1.1rem;
-    font-weight:500;
-    color:var(--text);
-    margin-bottom:1.5rem;
+    font-family:'Rajdhani', sans-serif; font-size:1.1rem; font-weight:500;
+    color:var(--text); margin-bottom:1.5rem;
   }
   .about-chips { display:flex; flex-wrap:wrap; gap:8px; }
   .chip {
-    background: rgba(0,255,136,0.06);
-    border:1px solid var(--border);
-    color:var(--green);
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.7rem;
-    padding:5px 12px;
-    border-radius:2px;
-    letter-spacing:1px;
+    background: rgba(0,255,136,0.06); border:1px solid var(--border);
+    color:var(--green); font-family:'Share Tech Mono', monospace;
+    font-size:0.7rem; padding:5px 12px; border-radius:2px; letter-spacing:1px;
   }
 
-  /* SKILLS */
+  /* ============ PROJECT ============ */
+  #project { padding: 90px 6vw; background:var(--bg2); }
+  .project-wrap { display:grid; grid-template-columns: 1fr 1fr; gap:3.5rem; align-items:center; }
+  .project-flag {
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(0,229,255,0.08); border:1px solid var(--border2);
+    color:var(--cyan); font-family:'Share Tech Mono', monospace;
+    font-size:0.7rem; padding:5px 14px; border-radius:2px;
+    letter-spacing:2px; margin-bottom:1.2rem;
+  }
+  .project-name {
+    font-family:'Exo 2', sans-serif; font-weight:900;
+    font-size:clamp(2rem,4vw,3rem); color:#fff; line-height:1; letter-spacing:-1px;
+    margin-bottom:0.4rem;
+  }
+  .project-name .accent { color:var(--cyan); }
+  .project-role {
+    font-family:'Rajdhani', sans-serif; font-weight:600; font-size:0.9rem;
+    color:var(--green); letter-spacing:2px; text-transform:uppercase; margin-bottom:1.3rem;
+  }
+  .project-desc { font-size:0.98rem; line-height:1.8; color:var(--text2); margin-bottom:1.5rem; }
+  .project-desc strong { color:var(--text); font-weight:600; }
+  .project-features { display:flex; flex-direction:column; gap:0.6rem; margin-bottom:1.5rem; }
+  .project-feature {
+    display:flex; align-items:center; gap:10px;
+    font-family:'Rajdhani',sans-serif; font-weight:500; font-size:0.95rem; color:var(--text);
+  }
+  .project-stack { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1.8rem; }
+  .stack-tag {
+    background:rgba(0,229,255,0.06); border:1px solid rgba(0,229,255,0.15);
+    color:var(--cyan); font-family:'Share Tech Mono', monospace; font-size:0.65rem;
+    padding:4px 10px; border-radius:2px; letter-spacing:0.5px;
+  }
+  .browser {
+    background: var(--bg3); border:1px solid var(--border); border-radius:6px;
+    overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .browser-bar {
+    background:var(--bg2); border-bottom:1px solid var(--border);
+    padding:10px 14px; display:flex; align-items:center; gap:8px;
+  }
+  .b-dot { width:10px; height:10px; border-radius:50%; }
+  .b-red{background:#ff5f56} .b-yellow{background:#ffbd2e} .b-green{background:#27c93f}
+  .browser-url {
+    flex:1; margin-left:8px; background:var(--bg); border:1px solid var(--border);
+    border-radius:3px; padding:4px 12px; font-family:'Share Tech Mono', monospace;
+    font-size:0.68rem; color:var(--green); letter-spacing:0.5px;
+  }
+  .browser-body {
+    padding:1.5rem; min-height:300px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .globe {
+    width:170px; height:170px; border-radius:50%; position:relative;
+    background: radial-gradient(circle at 35% 30%, rgba(0,229,255,0.25), rgba(0,255,136,0.05) 60%, transparent 70%);
+    border:1px solid rgba(0,229,255,0.25);
+    box-shadow: inset 0 0 40px rgba(0,229,255,0.15), 0 0 50px rgba(0,255,136,0.1);
+    background-image: radial-gradient(circle, rgba(0,255,136,0.5) 1px, transparent 1.5px);
+    background-size: 12px 12px;
+    animation: rotateGlobe 12s linear infinite;
+  }
+  @keyframes rotateGlobe { from{background-position:0 0} to{background-position:60px 0} }
+  .globe::before {
+    content:''; position:absolute; inset:-20px; border-radius:50%;
+    border:1px dashed rgba(0,229,255,0.15); animation:spin 20s linear infinite;
+  }
+  @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+  .ping {
+    position:absolute; width:8px; height:8px; border-radius:50%; background:var(--red);
+    box-shadow:0 0 10px var(--red); animation: pingpulse 2s ease-out;
+  }
+  @keyframes pingpulse { 0%{opacity:1;transform:scale(0.5)} 70%{opacity:0.6;transform:scale(1.6)} 100%{opacity:0;transform:scale(2)} }
+  .globe-stats { display:flex; gap:1.8rem; margin-top:1.5rem; }
+  .gstat { text-align:center; }
+  .gstat-num { font-family:'Exo 2',sans-serif; font-weight:900; font-size:1.4rem; color:var(--cyan); line-height:1; }
+  .gstat-lbl { font-family:'Share Tech Mono',monospace; font-size:0.55rem; color:var(--text2); letter-spacing:1px; margin-top:3px; }
+
+  /* ============ SKILLS ============ */
   #skills { padding: 80px 6vw; }
-  .skills-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
-    gap:1.5rem;
-  }
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1.5rem; }
   .skill-card {
-    background: var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    padding:1.5rem;
-    transition:border-color 0.3s, transform 0.3s;
-    cursor:default;
+    background: var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:1.5rem; transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s; cursor:default;
   }
-  .skill-card:hover {
-    border-color:rgba(0,255,136,0.4);
-    transform:translateY(-4px);
-  }
-  .skill-card-header {
-    display:flex; align-items:center; gap:12px;
-    margin-bottom:1.2rem;
-  }
+  .skill-card:hover { border-color:rgba(0,255,136,0.4); transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.35); }
+  .skill-card-header { display:flex; align-items:center; gap:12px; margin-bottom:1.2rem; }
   .skill-icon {
-    width:40px; height:40px;
-    background:rgba(0,255,136,0.08);
-    border:1px solid var(--border);
-    border-radius:4px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.2rem;
+    width:40px; height:40px; background:rgba(0,255,136,0.08); border:1px solid var(--border);
+    border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.2rem;
   }
   .skill-card-title {
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:1rem;
-    color:#fff;
-    letter-spacing:1px;
-    text-transform:uppercase;
+    font-family:'Rajdhani', sans-serif; font-weight:700; font-size:1rem; color:#fff;
+    letter-spacing:1px; text-transform:uppercase;
   }
   .skill-items { display:flex; flex-wrap:wrap; gap:6px; }
   .skill-tag {
-    background:rgba(0,229,255,0.06);
-    border:1px solid rgba(0,229,255,0.15);
-    color:var(--cyan);
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    padding:4px 10px;
-    border-radius:2px;
-    letter-spacing:0.5px;
+    background:rgba(0,229,255,0.06); border:1px solid rgba(0,229,255,0.15); color:var(--cyan);
+    font-family:'Share Tech Mono', monospace; font-size:0.65rem; padding:4px 10px;
+    border-radius:2px; letter-spacing:0.5px;
   }
-  .skill-tag.amber {
-    background:rgba(255,165,2,0.06);
-    border-color:rgba(255,165,2,0.2);
-    color:var(--amber);
-  }
-  .skill-tag.red {
-    background:rgba(255,71,87,0.06);
-    border-color:rgba(255,71,87,0.2);
-    color:var(--red);
-  }
+  .skill-tag.amber { background:rgba(255,165,2,0.06); border-color:rgba(255,165,2,0.2); color:var(--amber); }
+  .skill-tag.red { background:rgba(255,71,87,0.06); border-color:rgba(255,71,87,0.2); color:var(--red); }
+  .skill-tag.green { background:rgba(0,255,136,0.06); border-color:rgba(0,255,136,0.2); color:var(--green); }
 
-  /* EXPERIENCE TIMELINE */
+  /* ============ EXPERIENCE ============ */
   #experience { padding: 80px 6vw; }
   .timeline { position:relative; padding-left: 2.5rem; }
   .timeline::before {
-    content:'';
-    position:absolute;
-    left:8px; top:0; bottom:0;
-    width:1px;
+    content:''; position:absolute; left:8px; top:0; bottom:0; width:1px;
     background: linear-gradient(180deg, var(--green), var(--cyan), transparent);
   }
-  .timeline-item {
-    position:relative;
-    margin-bottom:3rem;
-    opacity:0;
-    transform:translateX(-20px);
-    transition: all 0.6s;
-  }
-  .timeline-item.visible {
-    opacity:1;
-    transform:translateX(0);
-  }
+  .timeline-item { position:relative; margin-bottom:3rem; opacity:0; transform:translateX(-20px); transition: all 0.6s; }
+  .timeline-item.visible { opacity:1; transform:translateX(0); }
   .timeline-dot {
-    position:absolute;
-    left:-2.5rem;
-    top:6px;
-    width:16px; height:16px;
-    border-radius:50%;
-    background: var(--bg);
-    border:2px solid var(--green);
+    position:absolute; left:-2.5rem; top:6px; width:16px; height:16px; border-radius:50%;
+    background: var(--bg); border:2px solid var(--green);
     display:flex; align-items:center; justify-content:center;
   }
-  .timeline-dot::after {
-    content:'';
-    width:6px; height:6px;
-    border-radius:50%;
-    background:var(--green);
-  }
-  .timeline-dot.current {
-    border-color:var(--cyan);
-    animation: pulse-border 2s infinite;
-  }
+  .timeline-dot::after { content:''; width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .timeline-dot.current { border-color:var(--cyan); animation: pulse-border 2s infinite; }
   .timeline-dot.current::after { background:var(--cyan); }
   @keyframes pulse-border {
     0%,100%{ box-shadow:0 0 0 0 rgba(0,229,255,0.4); }
     50%{ box-shadow:0 0 0 8px rgba(0,229,255,0); }
   }
   .timeline-card {
-    background: var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    padding:1.5rem;
-    transition:border-color 0.3s;
+    background: var(--card); border:1px solid var(--border); border-radius:4px;
+    padding:1.5rem; transition:border-color 0.3s;
   }
   .timeline-card:hover { border-color:rgba(0,255,136,0.3); }
-  .timeline-meta {
-    display:flex; align-items:center; gap:1rem;
-    margin-bottom:0.8rem; flex-wrap:wrap;
-  }
-  .timeline-company {
-    font-family:'Exo 2', sans-serif;
-    font-weight:700;
-    font-size:1.1rem;
-    color:#fff;
-  }
-  .timeline-role {
-    font-family:'Rajdhani', sans-serif;
-    font-weight:600;
-    font-size:0.85rem;
-    color:var(--green);
-    letter-spacing:1px;
-    text-transform:uppercase;
-  }
-  .timeline-date {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.7rem;
-    color:var(--text2);
-    letter-spacing:1px;
-    margin-left:auto;
-  }
-  .timeline-badge {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    padding:3px 10px;
-    border-radius:2px;
-    letter-spacing:1px;
-  }
-  .badge-current {
-    background:rgba(0,229,255,0.1);
-    border:1px solid rgba(0,229,255,0.3);
-    color:var(--cyan);
-  }
-  .badge-past {
-    background:rgba(122,155,181,0.08);
-    border:1px solid rgba(122,155,181,0.2);
-    color:var(--text2);
-  }
-  .timeline-desc {
-    font-size:0.9rem;
-    color:var(--text2);
-    line-height:1.7;
-  }
+  .timeline-card.flagship { border-color:rgba(0,229,255,0.3); background:linear-gradient(135deg, var(--card), rgba(0,229,255,0.02)); }
+  .timeline-meta { display:flex; align-items:center; gap:1rem; margin-bottom:0.8rem; flex-wrap:wrap; }
+  .timeline-company { font-family:'Exo 2', sans-serif; font-weight:700; font-size:1.1rem; color:#fff; }
+  .timeline-role { font-family:'Rajdhani', sans-serif; font-weight:600; font-size:0.85rem; color:var(--green); letter-spacing:1px; text-transform:uppercase; }
+  .timeline-date { font-family:'Share Tech Mono', monospace; font-size:0.68rem; color:var(--text2); letter-spacing:1px; margin-left:auto; }
+  .timeline-badge { font-family:'Share Tech Mono', monospace; font-size:0.62rem; padding:3px 10px; border-radius:2px; letter-spacing:1px; }
+  .badge-current { background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.3); color:var(--cyan); }
+  .badge-founder { background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3); color:var(--green); }
+  .badge-past { background:rgba(122,155,181,0.08); border:1px solid rgba(122,155,181,0.2); color:var(--text2); }
+  .timeline-desc { font-size:0.9rem; color:var(--text2); line-height:1.7; }
   .timeline-desc li { margin-bottom:4px; }
   .timeline-desc li::marker { color:var(--green); }
   .timeline-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:1rem; }
 
-  /* EDUCATION */
+  /* ============ EDUCATION ============ */
   #education { padding: 80px 6vw; }
-  .edu-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
-    gap:1.5rem;
-  }
+  .edu-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem; }
   .edu-card {
-    background: var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    padding:1.5rem;
-    position:relative;
-    overflow:hidden;
-    transition:transform 0.3s, border-color 0.3s;
+    background: var(--card); border:1px solid var(--border); border-radius:4px; padding:1.5rem;
+    position:relative; overflow:hidden; transition:transform 0.3s, border-color 0.3s;
   }
   .edu-card:hover { transform:translateY(-4px); border-color:rgba(0,255,136,0.35); }
-  .edu-card::before {
-    content:'';
-    position:absolute;
-    top:0; left:0; right:0;
-    height:2px;
-    background: linear-gradient(90deg, var(--green), var(--cyan));
-  }
+  .edu-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, var(--green), var(--cyan)); }
   .edu-icon { font-size:2rem; margin-bottom:1rem; }
-  .edu-school {
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:0.8rem;
-    color:var(--text2);
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin-bottom:0.4rem;
-  }
-  .edu-degree {
-    font-family:'Exo 2', sans-serif;
-    font-weight:700;
-    font-size:1rem;
-    color:#fff;
-    margin-bottom:0.5rem;
-    line-height:1.3;
-  }
-  .edu-year {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.7rem;
-    color:var(--green);
-    letter-spacing:2px;
-  }
+  .edu-school { font-family:'Rajdhani', sans-serif; font-weight:700; font-size:0.8rem; color:var(--text2); letter-spacing:2px; text-transform:uppercase; margin-bottom:0.4rem; }
+  .edu-degree { font-family:'Exo 2', sans-serif; font-weight:700; font-size:1rem; color:#fff; margin-bottom:0.5rem; line-height:1.3; }
+  .edu-year { font-family:'Share Tech Mono', monospace; font-size:0.7rem; color:var(--green); letter-spacing:2px; }
+  .edu-detail { margin-top:0.8rem; font-size:0.8rem; color:var(--text2); line-height:1.6; }
 
-  /* CERTIFICATIONS */
+  /* ============ CERTIFICATIONS ============ */
   #certifications { padding: 80px 6vw; }
-  .certs-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
-    gap:1.5rem;
-  }
+  .certs-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem; }
   .cert-card {
-    background: var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    padding:1.5rem;
-    display:flex; gap:1rem; align-items:flex-start;
-    transition:all 0.3s;
+    background: var(--card); border:1px solid var(--border); border-radius:4px; padding:1.5rem;
+    display:flex; gap:1rem; align-items:flex-start; transition:all 0.3s;
   }
-  .cert-card:hover {
-    border-color:rgba(0,255,136,0.4);
-    background:rgba(0,255,136,0.03);
-    transform:translateY(-4px);
-  }
+  .cert-card:hover { border-color:rgba(0,255,136,0.4); background:rgba(0,255,136,0.03); transform:translateY(-4px); }
   .cert-badge-icon {
-    width:48px; height:48px; flex-shrink:0;
-    background:rgba(0,255,136,0.06);
-    border:1px solid var(--border);
-    border-radius:4px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.5rem;
+    width:48px; height:48px; flex-shrink:0; background:rgba(0,255,136,0.06); border:1px solid var(--border);
+    border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;
   }
-  .cert-name {
-    font-family:'Exo 2', sans-serif;
-    font-weight:700;
-    font-size:0.95rem;
-    color:#fff;
-    margin-bottom:4px;
-  }
-  .cert-issuer {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--green);
-    letter-spacing:1px;
-    margin-bottom:4px;
-  }
-  .cert-date {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--text2);
-    letter-spacing:1px;
-  }
+  .cert-name { font-family:'Exo 2', sans-serif; font-weight:700; font-size:0.95rem; color:#fff; margin-bottom:4px; }
+  .cert-issuer { font-family:'Share Tech Mono', monospace; font-size:0.65rem; color:var(--green); letter-spacing:1px; margin-bottom:4px; }
+  .cert-date { font-family:'Share Tech Mono', monospace; font-size:0.65rem; color:var(--text2); letter-spacing:1px; }
 
-  /* LANGUAGES */
+  /* ============ VOLUNTEERING ============ */
+  #volunteering { padding: 70px 6vw; background:var(--bg2); }
+  .vol-card {
+    background: var(--card); border:1px solid var(--border); border-radius:4px; padding:2rem;
+    display:flex; gap:1.5rem; align-items:flex-start; max-width:800px;
+  }
+  .vol-icon {
+    width:56px; height:56px; flex-shrink:0; background:rgba(255,165,2,0.06); border:1px solid rgba(255,165,2,0.2);
+    border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.8rem;
+  }
+  .vol-role { font-family:'Exo 2', sans-serif; font-weight:700; font-size:1.1rem; color:#fff; }
+  .vol-org { font-family:'Rajdhani', sans-serif; font-weight:600; font-size:0.9rem; color:var(--amber); letter-spacing:1px; margin:2px 0 4px; }
+  .vol-date { font-family:'Share Tech Mono', monospace; font-size:0.65rem; color:var(--text2); letter-spacing:1px; margin-bottom:0.8rem; }
+  .vol-desc { font-size:0.9rem; color:var(--text2); line-height:1.7; }
+
+  /* ============ LANGUAGES ============ */
   #languages { padding: 60px 6vw; }
-  .lang-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
-    gap:1.2rem;
-  }
-  .lang-card {
-    background: var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    padding:1.2rem;
-    text-align:center;
-    transition: all 0.3s;
-  }
+  .lang-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1.2rem; }
+  .lang-card { background: var(--card); border:1px solid var(--border); border-radius:4px; padding:1.2rem; text-align:center; transition: all 0.3s; }
   .lang-card:hover { border-color:rgba(0,229,255,0.3); }
   .lang-flag { font-size:2rem; margin-bottom:0.5rem; }
-  .lang-name {
-    font-family:'Rajdhani', sans-serif;
-    font-weight:700;
-    font-size:1.1rem;
-    color:#fff;
-    letter-spacing:1px;
-  }
-  .lang-level {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--cyan);
-    letter-spacing:2px;
-    margin-top:4px;
-  }
-  .lang-bar {
-    width:100%; height:3px;
-    background:rgba(255,255,255,0.05);
-    border-radius:2px;
-    margin-top:0.7rem;
-    overflow:hidden;
-  }
-  .lang-fill {
-    height:100%;
-    background:linear-gradient(90deg, var(--green), var(--cyan));
-    border-radius:2px;
-    transition:width 1.5s ease;
-  }
+  .lang-name { font-family:'Rajdhani', sans-serif; font-weight:700; font-size:1.1rem; color:#fff; letter-spacing:1px; }
+  .lang-level { font-family:'Share Tech Mono', monospace; font-size:0.62rem; color:var(--cyan); letter-spacing:1.5px; margin-top:4px; }
+  .lang-bar { width:100%; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; margin-top:0.7rem; overflow:hidden; }
+  .lang-fill { height:100%; background:linear-gradient(90deg, var(--green), var(--cyan)); border-radius:2px; transition:width 1.5s ease; }
 
-  /* CONTACT */
+  /* ============ CONTACT ============ */
   #contact { padding: 80px 6vw; }
-  .contact-wrapper {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:4rem;
-    align-items:start;
-  }
-  .contact-info { }
-  .contact-text {
-    font-size:1rem;
-    color:var(--text2);
-    line-height:1.8;
-    margin-bottom:2rem;
-  }
+  .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+  .contact-text { font-size:1rem; color:var(--text2); line-height:1.8; margin-bottom:2rem; }
+  .contact-text strong { color:var(--text); }
   .contact-item {
-    display:flex; align-items:center; gap:1rem;
-    padding:1rem;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:4px;
-    margin-bottom:0.8rem;
-    text-decoration:none;
-    transition:all 0.3s;
+    display:flex; align-items:center; gap:1rem; padding:1rem; background:var(--card);
+    border:1px solid var(--border); border-radius:4px; margin-bottom:0.8rem; text-decoration:none; transition:all 0.3s;
   }
-  .contact-item:hover {
-    border-color:rgba(0,255,136,0.3);
-    transform:translateX(4px);
-  }
+  .contact-item:hover { border-color:rgba(0,255,136,0.3); transform:translateX(4px); }
   .contact-item-icon { font-size:1.2rem; width:30px; text-align:center; }
-  .contact-item-label {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--text2);
-    letter-spacing:2px;
-    display:block;
-  }
-  .contact-item-value {
-    font-family:'Rajdhani', sans-serif;
-    font-weight:600;
-    font-size:1rem;
-    color:#fff;
-  }
-  .contact-terminal {
-    background: var(--bg3);
-    border:1px solid var(--border);
-    border-radius:4px;
-    overflow:hidden;
-  }
-  .terminal-bar {
-    background: var(--bg2);
-    border-bottom:1px solid var(--border);
-    padding:10px 14px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .t-dot {
-    width:10px; height:10px;
-    border-radius:50%;
-  }
-  .t-red { background:#ff5f56; }
-  .t-yellow { background:#ffbd2e; }
-  .t-green { background:#27c93f; }
-  .terminal-body {
-    padding:1.5rem;
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.8rem;
-    line-height:2;
-  }
+  .contact-item-label { font-family:'Share Tech Mono', monospace; font-size:0.62rem; color:var(--text2); letter-spacing:2px; display:block; }
+  .contact-item-value { font-family:'Rajdhani', sans-serif; font-weight:600; font-size:1rem; color:#fff; }
+  .contact-terminal { background: var(--bg3); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+  .terminal-bar { background: var(--bg2); border-bottom:1px solid var(--border); padding:10px 14px; display:flex; align-items:center; gap:8px; }
+  .t-dot { width:10px; height:10px; border-radius:50%; }
+  .t-red { background:#ff5f56; } .t-yellow { background:#ffbd2e; } .t-green { background:#27c93f; }
+  .terminal-body { padding:1.5rem; font-family:'Share Tech Mono', monospace; font-size:0.78rem; line-height:1.95; }
   .t-line { color:var(--text2); }
-  .t-line .p { color:var(--green); }
-  .t-line .v { color:var(--cyan); }
-  .t-line .s { color:var(--amber); }
-  .t-line .r { color:var(--red); }
+  .t-line .p { color:var(--green); } .t-line .v { color:var(--cyan); } .t-line .s { color:var(--amber); } .t-line .r { color:var(--red); }
 
-  /* FOOTER */
+  /* ============ FOOTER / EXTRAS ============ */
   footer {
-    background:var(--bg2);
-    border-top:1px solid var(--border);
-    padding:2rem 6vw;
-    display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:1rem;
-    position:relative; z-index:1;
+    background:var(--bg2); border-top:1px solid var(--border); padding:2rem 6vw;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; position:relative; z-index:1;
   }
-  .footer-logo {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.85rem;
-    color:var(--green);
-    letter-spacing:2px;
-  }
-  .footer-copy {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--text2);
-    letter-spacing:1px;
-  }
-  .footer-links { display:flex; gap:1.5rem; }
-  .footer-links a {
-    font-family:'Share Tech Mono', monospace;
-    font-size:0.65rem;
-    color:var(--text2);
-    text-decoration:none;
-    letter-spacing:1px;
-    transition:color 0.3s;
-  }
+  .footer-logo { font-family:'Share Tech Mono', monospace; font-size:0.85rem; color:var(--green); letter-spacing:2px; }
+  .footer-copy { font-family:'Share Tech Mono', monospace; font-size:0.62rem; color:var(--text2); letter-spacing:1px; }
+  .footer-links { display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .footer-links a { font-family:'Share Tech Mono', monospace; font-size:0.62rem; color:var(--text2); text-decoration:none; letter-spacing:1px; transition:color 0.3s; }
   .footer-links a:hover { color:var(--green); }
-
-  /* SCROLL ANIMATIONS */
-  .fade-up {
-    opacity:0;
-    transform:translateY(30px);
-    transition: all 0.7s;
+  #totop {
+    position:fixed; bottom:24px; right:24px; z-index:9000;
+    width:44px; height:44px; border-radius:4px;
+    background:var(--card); border:1px solid var(--border);
+    color:var(--green); font-size:1.1rem; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:all 0.3s; text-decoration:none;
   }
-  .fade-up.visible {
-    opacity:1;
-    transform:translateY(0);
+  #totop.show { opacity:1; pointer-events:auto; }
+  #totop:hover { border-color:var(--green); transform:translateY(-3px); }
+  #toast {
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(80px);
+    background:var(--bg3); border:1px solid var(--border2); color:var(--text);
+    font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:1px;
+    padding:12px 22px; border-radius:4px; z-index:9800;
+    transition:transform 0.35s; box-shadow:0 10px 30px rgba(0,0,0,0.4);
   }
+  #toast.show { transform:translateX(-50%) translateY(0); }
 
-  /* MOBILE */
+  .fade-up { opacity:0; transform:translateY(30px); transition: all 0.7s; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
   @media(max-width:768px) {
-    #about { grid-template-columns:1fr; }
+    #about { grid-template-columns:1fr; padding:70px 6vw; }
     .about-photo-frame { display:none; }
-    .contact-wrapper { grid-template-columns:1fr; }
-    .hero-stats { display:none; }
-    nav .nav-links { display:none; }
+    .project-wrap { grid-template-columns:1fr; }
+    .contact-wrapper { grid-template-columns:1fr; gap:2.5rem; }
+    .hero-stats { position:static; flex-direction:row; flex-wrap:wrap; gap:1.2rem; margin-top:2rem; }
+    .stat-item { text-align:left; border-right:none; border-left:2px solid var(--green); padding-right:0; padding-left:0.8rem; }
+    nav .nav-links, nav .nav-status { display:none; }
+    .nav-burger { display:block; }
+    nav { padding:0 1.2rem; }
+    .section-header { flex-direction:column; align-items:flex-start; gap:0.5rem; }
+    .section-line { display:none; }
+    .timeline-date { margin-left:0; width:100%; }
+    .scroll-hint { display:none; }
+  }
+
+  /* ============ ACCESSIBILITY ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .fade-up, .timeline-item { opacity:1 !important; transform:none !important; }
   }
 </style>
 </head>
 <body>
+
+<!-- BOOT SCREEN -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <pre id="bootlines"></pre>
+    <div class="boot-skip">[ CLICK PARA SALTAR ]</div>
+  </div>
+</div>
+
+<div id="progress"></div>
 
 <!-- NAV -->
 <nav>
   <div class="nav-logo">SLA<span>_</span>CYBER</div>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#project">Sentinel Globe</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
@@ -818,47 +636,65 @@
   </ul>
   <div class="nav-status">
     <div class="status-dot"></div>
-    AVAILABLE_FOR_HIRE
+    OPEN_TO_WORK
   </div>
+  <button class="nav-burger" id="burger" aria-label="Abrir menú">☰</button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div id="mmenu">
+  <button class="mclose" id="mclose" aria-label="Cerrar menú">✕</button>
+  <a href="#about">About</a>
+  <a href="#project">Sentinel Globe</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#certifications">Certs</a>
+  <a href="#contact">Contact</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
+  <canvas id="matrix"></canvas>
   <div class="hero-glitch"></div>
-  <div class="hero-badge">🛡️ &nbsp; CYBERSECURITY ANALYST &nbsp; | &nbsp; SOC OPERATIONS</div>
-  <h1 class="hero-name">SERGI <span class="accent">LARA</span><br>ALONSO</h1>
-  <p class="hero-title">Threat Monitoring · SIEM · EDR · Incident Response</p>
-  <div class="hero-terminal">
-    <div class="t-line"><span class="prompt">sergi@soc:~$</span> <span class="cmd">whoami</span></div>
-    <div class="t-line output">→ Cybersecurity Analyst | CCNA Certified | C1 English</div>
-    <div class="t-line"><span class="prompt">sergi@soc:~$</span> <span class="cmd">cat specialization.txt</span></div>
-    <div class="t-line output">→ SOC Operations · Threat Hunting · SIEM (Splunk/ELK/Wazuh) · EDR</div>
-    <div class="t-line"><span class="prompt">sergi@soc:~$</span> <span class="cmd">cat status.txt</span></div>
-    <div class="t-line output">→ 🎓 Master's in Cybersecurity @ CETI-Monlau | 📍 Barcelona</div>
-    <div class="t-line"><span class="prompt">sergi@soc:~$</span> <span class="cursor"></span></div>
+  <div class="hero-inner">
+    <div class="hero-badge">🛡️ &nbsp; CYBERSECURITY ANALYST &nbsp;|&nbsp; FOUNDER @ SENTINEL GLOBE</div>
+    <h1 class="hero-name">SERGI <span class="accent glitch" data-text="LARA">LARA</span><br>ALONSO</h1>
+    <p class="hero-title">Threat Intelligence · SOC · SIEM · EDR · Incident Response</p>
+    <div class="hero-terminal" id="heroTerm">
+      <div class="tl"><span class="prompt">sergi@soc:~$</span> <span class="cmd">whoami</span></div>
+      <div class="tl output">→ Analista de Ciberseguridad · Founder de Sentinel Globe · CCNA · C1 English</div>
+      <div class="tl"><span class="prompt">sergi@soc:~$</span> <span class="cmd">cat current_roles.txt</span></div>
+      <div class="tl output">→ 💼 IT Support Specialist L2 @ Leadtech Group</div>
+      <div class="tl output">→ 🚀 Founder &amp; Lead Security Developer @ Sentinel Globe</div>
+      <div class="tl"><span class="prompt">sergi@soc:~$</span> <span class="cmd">cat stack.txt</span></div>
+      <div class="tl output">→ SIEM (Splunk/ELK/Wazuh) · EDR · Azure · Threat Hunting · Ethical Hacking</div>
+      <div class="tl"><span class="prompt">sergi@soc:~$</span> <span class="cursor"></span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#project" class="btn-primary">🚀 &nbsp; Ver Sentinel Globe</a>
+      <a href="#contact" class="btn-secondary">📩 &nbsp; Contacto</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">LIVE</div>
+        <div class="stat-label">PROYECTO_PROPIO</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="8">0</div>
+        <div class="stat-label">CERTIFICACIONES</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">C1</div>
+        <div class="stat-label">ENGLISH_LEVEL</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-count="21">0</div>
+        <div class="stat-label">AÑOS</div>
+      </div>
+    </div>
   </div>
-  <div class="hero-cta">
-    <a href="#contact" class="btn-primary">📩 &nbsp; Contact Me</a>
-    <a href="#experience" class="btn-secondary">🔍 &nbsp; View Experience</a>
-  </div>
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-num">4+</div>
-      <div class="stat-label">YEARS_EXPERIENCE</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">5</div>
-      <div class="stat-label">CERTIFICATIONS</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">C1</div>
-      <div class="stat-label">ENGLISH_LEVEL</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">21</div>
-      <div class="stat-label">AÑOS</div>
-    </div>
-  </div>
+  <a href="#about" class="scroll-hint" aria-label="Bajar">▼</a>
 </section>
 
 <!-- ABOUT -->
@@ -879,323 +715,350 @@
       </div>
     </div>
     <div class="about-highlight">
-      "Analista de Ciberseguridad especializado en monitorización de amenazas y hardening de sistemas, enfocado en la protección de activos críticos." 🛡️
+      "Analista de Ciberseguridad especializado en monitorización de amenazas y hardening de sistemas — y fundador de mi propia plataforma de Threat Intelligence." 🛡️
     </div>
     <p class="about-text">
-      Tengo <strong>21 años</strong> y una formación técnica sólida que abarca desde <strong>SMX y ASIX</strong> hasta un <strong>Máster en Ciberseguridad</strong> en CETI-Monlau. Mi trayectoria profesional comenzó temprano, con experiencia real en entornos helpdesk, redes y administración de sistemas.
+      Tengo <strong>21 años</strong> y combino una base técnica sólida — de <strong>SMX y ASIX</strong> a un <strong>Máster en Ciberseguridad</strong> en CETI-Monlau — con experiencia real en entornos corporativos. Actualmente trabajo como <strong>IT Support Specialist L2 en Leadtech Group</strong>, gestionando soporte técnico global e infraestructura digital con automatización e IA.
     </p>
     <p class="about-text">
-      Actualmente me especializo en <strong>operaciones SOC</strong>, metodologías de Incident Response y seguridad Cloud (Azure). Combino certificaciones técnicas como <strong>CCNA</strong>, <strong>RHCSA</strong> y <strong>Qualys EDR & VMDR</strong> con inglés C1 avanzado, lo que me permite trabajar en entornos multinacionales con total fluidez.
+      En paralelo he fundado <strong>Sentinel Globe</strong>, una plataforma de <strong>Threat Intelligence en tiempo real</strong> que desarrollo de forma íntegra. Me apasiona tanto la seguridad defensiva (SOC, SIEM, EDR, Incident Response) como el desarrollo, y respaldo mi perfil con certificaciones como <strong>CCNA</strong>, <strong>Qualys EDR/VMDR/KCS</strong> e inglés C1 acreditado por Cambridge.
     </p>
     <div class="about-chips">
       <span class="chip">🔍 Threat Hunting</span>
       <span class="chip">📊 SIEM Operations</span>
       <span class="chip">🔐 Incident Response</span>
-      <span class="chip">☁️ Azure Security</span>
+      <span class="chip">☁️ Azure &amp; Cloud</span>
       <span class="chip">🌐 Network Admin</span>
       <span class="chip">⚡ EDR</span>
-      <span class="chip">🐧 Linux</span>
-      <span class="chip">🦈 Wireshark</span>
+      <span class="chip">🧪 Análisis Forense</span>
+      <span class="chip">🤖 Automatización &amp; IA</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section id="project">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-num">// 02_FEATURED_PROJECT</div>
+      <h2 class="section-title">Proyecto <span class="accent">Destacado</span></h2>
+      <p class="section-sub">DESARROLLO PROPIO · EN PRODUCCIÓN</p>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="project-wrap">
+    <div class="project-info fade-up">
+      <div class="project-flag">🌐 &nbsp; LIVE @ SENTINEL-GLOBE.COM</div>
+      <h3 class="project-name">SENTINEL <span class="accent">GLOBE</span></h3>
+      <div class="project-role">Founder &amp; Lead Security Developer · Autónomo</div>
+      <p class="project-desc">
+        Plataforma web de <strong>Threat Intelligence en tiempo real</strong> diseñada, desarrollada y desplegada íntegramente por mí. Reúne capacidades propias de un <strong>SOC moderno</strong> en una interfaz accesible, orientada a analistas y equipos de seguridad. Un proyecto que demuestra iniciativa, conocimiento técnico real y visión de producto. 🚀
+      </p>
+      <div class="project-features">
+        <div class="project-feature"><span>🔎</span> Análisis de IOCs (Indicators of Compromise)</div>
+        <div class="project-feature"><span>🚫</span> Blacklist checking en tiempo real</div>
+        <div class="project-feature"><span>📧</span> Email header forensics</div>
+        <div class="project-feature"><span>🔐</span> Crypto toolkit para analistas</div>
+        <div class="project-feature"><span>🗺️</span> Mapa global de amenazas animado</div>
+      </div>
+      <div style="font-family:'Share Tech Mono',monospace; font-size:0.65rem; color:var(--text2); letter-spacing:1px; margin-bottom:0.8rem;">// ROADMAP: CVE Tracker · Ransomware Leak Tracker · AI Copilot · MITRE ATT&amp;CK Navigator</div>
+      <div class="project-stack">
+        <span class="stack-tag">React / JSX</span>
+        <span class="stack-tag">Cloudflare Pages</span>
+        <span class="stack-tag">Three.js</span>
+        <span class="stack-tag">SEO Optimized</span>
+        <span class="stack-tag">Threat Intel APIs</span>
+        <span class="stack-tag">Responsive</span>
+      </div>
+      <a href="https://sentinel-globe.com" target="_blank" rel="noopener" class="btn-primary">🌐 &nbsp; Visitar Plataforma</a>
+    </div>
+    <div class="project-visual fade-up">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="b-dot b-red"></div>
+          <div class="b-dot b-yellow"></div>
+          <div class="b-dot b-green"></div>
+          <div class="browser-url">🔒 https://sentinel-globe.com</div>
+        </div>
+        <div class="browser-body">
+          <div class="globe" id="globe"></div>
+          <div class="globe-stats">
+            <div class="gstat"><div class="gstat-num" data-count="1247">0</div><div class="gstat-lbl">IOCs_ANALYZED</div></div>
+            <div class="gstat"><div class="gstat-num" data-count="86">0</div><div class="gstat-lbl">THREAT_FEEDS</div></div>
+            <div class="gstat"><div class="gstat-num" data-count="24">0</div><div class="gstat-lbl">LIVE_MONITOR/7</div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" style="background:var(--bg2)">
-  <div class="section-header fade-up" style="padding:0 6vw; padding-top:80px">
+<section id="skills">
+  <div class="section-header fade-up">
     <div>
-      <div class="section-num">// 02_SKILLS</div>
+      <div class="section-num">// 03_SKILLS</div>
       <h2 class="section-title">Arsenal <span class="accent">Técnico</span></h2>
-      <p class="section-sub">HERRAMIENTAS & COMPETENCIAS</p>
+      <p class="section-sub">HERRAMIENTAS &amp; COMPETENCIAS</p>
     </div>
     <div class="section-line"></div>
   </div>
-  <div class="skills-grid" style="padding:0 6vw 80px">
+  <div class="skills-grid">
     <div class="skill-card fade-up">
-      <div class="skill-card-header">
-        <div class="skill-icon">🔒</div>
-        <div class="skill-card-title">SOC & Defensa</div>
-      </div>
+      <div class="skill-card-header"><div class="skill-icon">🔒</div><div class="skill-card-title">SOC &amp; Defensa</div></div>
       <div class="skill-items">
-        <span class="skill-tag">Splunk</span>
-        <span class="skill-tag">ELK Stack</span>
-        <span class="skill-tag">Wazuh</span>
-        <span class="skill-tag">SIEM</span>
-        <span class="skill-tag">EDR</span>
-        <span class="skill-tag">Incident Response</span>
-        <span class="skill-tag">Threat Intel</span>
-        <span class="skill-tag">MITRE ATT&CK</span>
+        <span class="skill-tag">Splunk</span><span class="skill-tag">ELK Stack</span><span class="skill-tag">Wazuh</span>
+        <span class="skill-tag">SIEM</span><span class="skill-tag">EDR</span><span class="skill-tag">Incident Response</span>
+        <span class="skill-tag">Threat Intel</span><span class="skill-tag">MITRE ATT&amp;CK</span>
       </div>
     </div>
     <div class="skill-card fade-up">
-      <div class="skill-card-header">
-        <div class="skill-icon">🕵️</div>
-        <div class="skill-card-title">Análisis & Pentesting</div>
-      </div>
+      <div class="skill-card-header"><div class="skill-icon">🕵️</div><div class="skill-card-title">Análisis &amp; Pentesting</div></div>
       <div class="skill-items">
-        <span class="skill-tag amber">Wireshark</span>
-        <span class="skill-tag amber">Nmap</span>
-        <span class="skill-tag amber">Metasploit</span>
-        <span class="skill-tag amber">MSFVenom</span>
-        <span class="skill-tag amber">Ethical Hacking</span>
-        <span class="skill-tag amber">Vulnerability Scan</span>
-        <span class="skill-tag amber">Qualys VMDR</span>
+        <span class="skill-tag amber">Wireshark</span><span class="skill-tag amber">Nmap</span><span class="skill-tag amber">Metasploit</span>
+        <span class="skill-tag amber">Ethical Hacking</span><span class="skill-tag amber">Análisis Forense</span>
+        <span class="skill-tag amber">Vulnerability Scan</span><span class="skill-tag amber">Qualys VMDR</span>
       </div>
     </div>
     <div class="skill-card fade-up">
-      <div class="skill-card-header">
-        <div class="skill-icon">🌐</div>
-        <div class="skill-card-title">Redes & Infraestructura</div>
-      </div>
+      <div class="skill-card-header"><div class="skill-icon">🌐</div><div class="skill-card-title">Redes &amp; Infraestructura</div></div>
       <div class="skill-items">
-        <span class="skill-tag">TCP/IP</span>
-        <span class="skill-tag">VoIP</span>
-        <span class="skill-tag">VPN</span>
-        <span class="skill-tag">Zabbix</span>
-        <span class="skill-tag">Cisco (CCNA)</span>
-        <span class="skill-tag">Captive Portal</span>
-        <span class="skill-tag">Firewall</span>
-        <span class="skill-tag">DNS/DHCP</span>
+        <span class="skill-tag">TCP/IP</span><span class="skill-tag">VoIP</span><span class="skill-tag">VPN</span>
+        <span class="skill-tag">Zabbix</span><span class="skill-tag">Cisco (CCNA)</span><span class="skill-tag">Packet Tracer</span>
+        <span class="skill-tag">Firewall</span><span class="skill-tag">DNS/DHCP</span>
       </div>
     </div>
     <div class="skill-card fade-up">
-      <div class="skill-card-header">
-        <div class="skill-icon">☁️</div>
-        <div class="skill-card-title">Cloud & Sistemas</div>
-      </div>
+      <div class="skill-card-header"><div class="skill-icon">☁️</div><div class="skill-card-title">Cloud &amp; Sistemas</div></div>
       <div class="skill-items">
-        <span class="skill-tag red">Azure</span>
-        <span class="skill-tag red">Linux (RHCSA)</span>
-        <span class="skill-tag red">Windows Server</span>
-        <span class="skill-tag red">Active Directory</span>
-        <span class="skill-tag red">Docker</span>
-        <span class="skill-tag red">Bash</span>
-        <span class="skill-tag red">PowerShell</span>
+        <span class="skill-tag red">Microsoft Azure</span><span class="skill-tag red">Google Workspace</span><span class="skill-tag red">Linux</span>
+        <span class="skill-tag red">Windows Server</span><span class="skill-tag red">Active Directory</span>
+        <span class="skill-tag red">Docker</span><span class="skill-tag red">Kubernetes</span>
       </div>
     </div>
     <div class="skill-card fade-up">
-      <div class="skill-card-header">
-        <div class="skill-icon">🎫</div>
-        <div class="skill-card-title">Ticketing & ITSM</div>
-      </div>
+      <div class="skill-card-header"><div class="skill-icon">💻</div><div class="skill-card-title">Desarrollo &amp; Automatización</div></div>
       <div class="skill-items">
-        <span class="skill-tag">Jira</span>
-        <span class="skill-tag">Zendesk</span>
-        <span class="skill-tag">HubSpot</span>
-        <span class="skill-tag">CRM</span>
-        <span class="skill-tag">Documentación</span>
-        <span class="skill-tag">ITIL</span>
+        <span class="skill-tag green">React / JSX</span><span class="skill-tag green">C#</span><span class="skill-tag green">Python</span>
+        <span class="skill-tag green">Bash</span><span class="skill-tag green">PowerShell</span><span class="skill-tag green">n8n</span>
+        <span class="skill-tag green">IA / Claude</span>
       </div>
     </div>
     <div class="skill-card fade-up">
-      <div class="skill-card-header">
-        <div class="skill-icon">🤝</div>
-        <div class="skill-card-title">Soft Skills</div>
-      </div>
+      <div class="skill-card-header"><div class="skill-icon">🎫</div><div class="skill-card-title">ITSM &amp; Soft Skills</div></div>
       <div class="skill-items">
-        <span class="skill-tag amber">Autodidacta 📚</span>
-        <span class="skill-tag amber">Rápido Aprendizaje ⚡</span>
-        <span class="skill-tag amber">Trabajo en Equipo 👥</span>
-        <span class="skill-tag amber">Responsable ✅</span>
-        <span class="skill-tag amber">Inglés C1 🇬🇧</span>
-        <span class="skill-tag amber">Proactivo 🚀</span>
+        <span class="skill-tag">Jira / Atlassian</span><span class="skill-tag">TeamViewer</span><span class="skill-tag">Confluence</span>
+        <span class="skill-tag amber">Autodidacta 📚</span><span class="skill-tag amber">Rápido Aprendizaje ⚡</span>
+        <span class="skill-tag amber">Inglés C1 🇬🇧</span><span class="skill-tag amber">Proactivo 🚀</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
-  <div style="padding:80px 6vw 0">
-    <div class="section-header fade-up">
-      <div>
-        <div class="section-num">// 03_EXPERIENCE</div>
-        <h2 class="section-title">Experiencia <span class="accent">Profesional</span></h2>
-        <p class="section-sub">HISTORIAL LABORAL · 2021 - ACTUALIDAD</p>
-      </div>
-      <div class="section-line"></div>
+<section id="experience" style="background:var(--bg2)">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-num">// 04_EXPERIENCE</div>
+      <h2 class="section-title">Experiencia <span class="accent">Profesional</span></h2>
+      <p class="section-sub">HISTORIAL LABORAL · 2021 - ACTUALIDAD</p>
     </div>
+    <div class="section-line"></div>
   </div>
-  <div style="padding:0 6vw 80px">
-    <div class="timeline">
+  <div class="timeline">
 
-      <div class="timeline-item">
-        <div class="timeline-dot current"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <div>
-              <div class="timeline-company">🏢 Konecta</div>
-              <div class="timeline-role">Operador de Soporte Técnico</div>
-            </div>
-            <span class="timeline-badge badge-current">● ACTUAL</span>
-            <div class="timeline-date">FEB 2026 → ACTUALIDAD</div>
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-company">🏢 Leadtech Group</div>
+            <div class="timeline-role">IT Support Specialist L2</div>
           </div>
-          <ul class="timeline-desc" style="padding-left:1rem;">
-            <li>Resolución de incidencias de <strong style="color:var(--text)">software/hardware</strong> y soporte de primer nivel en entorno corporativo multiusuario</li>
-            <li>Gestión informática y documental en sistemas internos de la organización</li>
-            <li>Aplicación de protocolos de escalado de incidencias según severidad</li>
-          </ul>
-          <div class="timeline-tags">
-            <span class="skill-tag">L1 Support</span>
-            <span class="skill-tag">Hardware</span>
-            <span class="skill-tag">Software</span>
-            <span class="skill-tag">Escalado</span>
-          </div>
+          <span class="timeline-badge badge-current">● ACTUAL</span>
+          <div class="timeline-date">JUN 2026 → ACTUALIDAD · BARCELONA · HÍBRIDO</div>
+        </div>
+        <ul class="timeline-desc" style="padding-left:1rem;">
+          <li>Gestión del <strong style="color:var(--text)">soporte técnico global e infraestructura digital</strong>, optimizando procesos mediante herramientas avanzadas, automatización e IA</li>
+          <li><strong style="color:var(--text)">Soporte y Ticketing:</strong> resolución de incidencias con TeamViewer y gestión del ciclo de vida de tickets en Jira (Ecosistema Atlassian)</li>
+          <li><strong style="color:var(--text)">Cloud &amp; Identity Management:</strong> administración de usuarios y entornos en Microsoft Azure y Google Workspace</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="skill-tag red">Azure</span><span class="skill-tag red">Google Workspace</span>
+          <span class="skill-tag">Jira / Atlassian</span><span class="skill-tag">TeamViewer</span>
+          <span class="skill-tag green">Automatización</span><span class="skill-tag green">IA</span>
         </div>
       </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <div>
-              <div class="timeline-company">🔧 Sosmatic</div>
-              <div class="timeline-role">Técnico Helpdesk + Soporte a Redes · Inglés</div>
-            </div>
-            <span class="timeline-badge badge-past">FINALIZADO</span>
-            <div class="timeline-date">NOV 2023 – MAY 2024 &nbsp;|&nbsp; NOV 2024 – MAR 2025</div>
-          </div>
-          <ul class="timeline-desc" style="padding-left:1rem;">
-            <li>Colaboración laboral con <strong style="color:var(--text)">Parlem, Orange y Jazztel</strong> — ISPs nacionales de referencia</li>
-            <li>Monitorización, documentación y resolución de incidencias de <strong style="color:var(--text)">redes y telefonía</strong> con herramientas XTA, TeamWork, Geco, CRM</li>
-            <li>Soporte técnico a routers, teléfonos IP/móviles y redes empresariales</li>
-            <li>Administración de <strong style="color:var(--text)">Guest Wi-Fi (Captive Portal), VoIP, intercomunicación servidores</strong></li>
-            <li>Monitorización de infraestructura con <strong style="color:var(--text)">Zabbix</strong> y CRMs privados</li>
-            <li>Soporte en inglés a clientes internacionales 🇬🇧</li>
-          </ul>
-          <div class="timeline-tags">
-            <span class="skill-tag amber">Zabbix</span>
-            <span class="skill-tag amber">VoIP</span>
-            <span class="skill-tag amber">Jira</span>
-            <span class="skill-tag amber">Zendesk</span>
-            <span class="skill-tag amber">HubSpot</span>
-            <span class="skill-tag amber">Captive Portal</span>
-            <span class="skill-tag amber">Inglés C1</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <div>
-              <div class="timeline-company">💻 Abitech</div>
-              <div class="timeline-role">Técnico Informático</div>
-            </div>
-            <span class="timeline-badge badge-past">FINALIZADO</span>
-            <div class="timeline-date">FEB 2023 – JUN 2023</div>
-          </div>
-          <ul class="timeline-desc" style="padding-left:1rem;">
-            <li>Mantenimiento y gestión de <strong style="color:var(--text)">servidores de clientes y propios</strong></li>
-            <li>Construcción y administración de <strong style="color:var(--text)">aplicaciones en Microsoft Azure</strong></li>
-            <li>Documentación técnica exhaustiva de soluciones informáticas y configuraciones</li>
-            <li>Soporte técnico a empresas y particulares — resolución de incidencias complejas</li>
-          </ul>
-          <div class="timeline-tags">
-            <span class="skill-tag red">Azure</span>
-            <span class="skill-tag red">Windows Server</span>
-            <span class="skill-tag red">Documentación</span>
-            <span class="skill-tag red">Servidores</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-card">
-          <div class="timeline-meta">
-            <div>
-              <div class="timeline-company">📁 Aradoc</div>
-              <div class="timeline-role">Administrativo</div>
-            </div>
-            <span class="timeline-badge badge-past">FINALIZADO</span>
-            <div class="timeline-date">JUL 2021 – AGO 2021</div>
-          </div>
-          <ul class="timeline-desc" style="padding-left:1rem;">
-            <li>Gestión documental jurídica en bases de datos <strong style="color:var(--text)">Microsoft Excel</strong></li>
-            <li>Carga, descarga, mantenimiento, destrucción y gestión de material documental</li>
-            <li>Gestión de BBDD — primer contacto profesional a los 16 años 🚀</li>
-          </ul>
-          <div class="timeline-tags">
-            <span class="skill-tag">Excel</span>
-            <span class="skill-tag">BBDD</span>
-            <span class="skill-tag">Gestión Documental</span>
-          </div>
-        </div>
-      </div>
-
     </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-card flagship">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-company">🚀 Sentinel Globe</div>
+            <div class="timeline-role">Founder &amp; Lead Security Developer</div>
+          </div>
+          <span class="timeline-badge badge-founder">★ PROYECTO PROPIO</span>
+          <div class="timeline-date">ABR 2026 → ACTUALIDAD · REMOTO</div>
+        </div>
+        <ul class="timeline-desc" style="padding-left:1rem;">
+          <li>Fundador de una <strong style="color:var(--text)">plataforma de Threat Intelligence en tiempo real</strong> (sentinel-globe.com), desarrollada y desplegada íntegramente en solitario</li>
+          <li>Implementación de <strong style="color:var(--text)">capacidades de SOC:</strong> análisis de IOCs, blacklist checking, email header forensics y crypto toolkit</li>
+          <li>Arquitectura React/JSX desplegada en Cloudflare Pages, con trabajo completo de <strong style="color:var(--text)">SEO, analítica y diseño UX</strong></li>
+          <li>Ciberseguridad y monitorización en tiempo real orientada a analistas y equipos Blue Team</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="skill-tag">Threat Intelligence</span><span class="skill-tag green">React</span>
+          <span class="skill-tag green">Cloudflare</span><span class="skill-tag">IOC Analysis</span>
+          <span class="skill-tag amber">SOC</span><span class="skill-tag">SEO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-company">☎️ Konecta</div>
+            <div class="timeline-role">Helpdesk L0/L1</div>
+          </div>
+          <span class="timeline-badge badge-past">FINALIZADO</span>
+          <div class="timeline-date">FEB 2026 – JUN 2026 · BARCELONA · HÍBRIDO</div>
+        </div>
+        <ul class="timeline-desc" style="padding-left:1rem;">
+          <li>Atención telefónica integral a clientes — soporte técnico de <strong style="color:var(--text)">primer nivel</strong> para resolución de incidencias informáticas</li>
+          <li>Diagnóstico, información detallada y seguimiento de incidencias hasta su resolución</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="skill-tag">L0/L1 Support</span><span class="skill-tag">Atención al Cliente</span><span class="skill-tag">Troubleshooting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-company">🔧 Sosmatic</div>
+            <div class="timeline-role">Técnico Helpdesk + Soporte a Redes · Inglés</div>
+          </div>
+          <span class="timeline-badge badge-past">FINALIZADO</span>
+          <div class="timeline-date">NOV 2023 – MAY 2024 &nbsp;|&nbsp; NOV 2024 – MAR 2025</div>
+        </div>
+        <ul class="timeline-desc" style="padding-left:1rem;">
+          <li>Colaboración laboral con <strong style="color:var(--text)">Parlem, Orange y Jazztel</strong> — ISPs nacionales de referencia</li>
+          <li>Monitorización, documentación y resolución de incidencias de <strong style="color:var(--text)">redes y telefonía</strong> con XTA, TeamWork, Geco y CRM</li>
+          <li>Administración de <strong style="color:var(--text)">Guest Wi-Fi (Captive Portal), VoIP</strong> e intercomunicación de servidores</li>
+          <li>Monitorización de infraestructura con <strong style="color:var(--text)">Zabbix</strong> · soporte en inglés a clientes internacionales 🇬🇧</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="skill-tag amber">Zabbix</span><span class="skill-tag amber">VoIP</span><span class="skill-tag amber">Jira</span>
+          <span class="skill-tag amber">Zendesk</span><span class="skill-tag amber">Captive Portal</span><span class="skill-tag amber">Inglés C1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-company">💻 Abitech</div>
+            <div class="timeline-role">Técnico Informático</div>
+          </div>
+          <span class="timeline-badge badge-past">FINALIZADO</span>
+          <div class="timeline-date">FEB 2023 – JUN 2023</div>
+        </div>
+        <ul class="timeline-desc" style="padding-left:1rem;">
+          <li>Mantenimiento y gestión de <strong style="color:var(--text)">servidores de clientes y propios</strong></li>
+          <li>Construcción y administración de <strong style="color:var(--text)">aplicaciones en Microsoft Azure</strong></li>
+          <li>Documentación técnica de soluciones y soporte a empresas y particulares</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="skill-tag red">Azure</span><span class="skill-tag red">Windows Server</span><span class="skill-tag">Documentación</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-company">📁 Aradoc</div>
+            <div class="timeline-role">Administrativo</div>
+          </div>
+          <span class="timeline-badge badge-past">FINALIZADO</span>
+          <div class="timeline-date">JUL 2021 – AGO 2021</div>
+        </div>
+        <ul class="timeline-desc" style="padding-left:1rem;">
+          <li>Gestión documental jurídica en bases de datos <strong style="color:var(--text)">Microsoft Excel</strong></li>
+          <li>Carga, mantenimiento y gestión de material documental — primer contacto profesional 🚀</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="skill-tag">Excel</span><span class="skill-tag">BBDD</span><span class="skill-tag">Gestión Documental</span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education" style="background:var(--bg2)">
-  <div class="section-header fade-up" style="padding:80px 6vw 0">
+<section id="education">
+  <div class="section-header fade-up">
     <div>
-      <div class="section-num">// 04_EDUCATION</div>
+      <div class="section-num">// 05_EDUCATION</div>
       <h2 class="section-title">Formación <span class="accent">Académica</span></h2>
-      <p class="section-sub">HISTORIAL ACADÉMICO · 2021 - ACTUALIDAD</p>
+      <p class="section-sub">HISTORIAL ACADÉMICO · 2021 - 2026</p>
     </div>
     <div class="section-line"></div>
   </div>
-  <div class="edu-grid" style="padding:2rem 6vw 80px">
+  <div class="edu-grid">
     <div class="edu-card fade-up">
       <div class="edu-icon">🎓</div>
-      <div class="edu-school">Monlau CETI</div>
-      <div class="edu-degree">Máster en Ciberseguridad</div>
-      <div class="edu-year">2025 → ACTUALIDAD</div>
-      <div style="margin-top:0.8rem; font-size:0.8rem; color:var(--text2); line-height:1.6">
-        Especialización avanzada en análisis de amenazas, SOC, pentesting, hardening y respuesta a incidentes. Laboratorios prácticos en entornos reales.
-      </div>
+      <div class="edu-school">Monlau · CETI</div>
+      <div class="edu-degree">Máster en Ciberseguridad en Entornos de las TI</div>
+      <div class="edu-year">SEPT 2025 → JUN 2026</div>
+      <div class="edu-detail">Ethical Hacking, Active Directory, gestión de servidores, análisis forense, legislación, gestión de incidentes y fortalecimiento de redes y sistemas. Programación en C#.</div>
     </div>
     <div class="edu-card fade-up">
       <div class="edu-icon">🖥️</div>
       <div class="edu-school">Pàlcam</div>
-      <div class="edu-degree">ASIX — Administrador de Sistemas en Red</div>
-      <div class="edu-year">2023 → 2025</div>
-      <div style="margin-top:0.8rem; font-size:0.8rem; color:var(--text2); line-height:1.6">
-        Administración de sistemas Linux/Windows, redes, virtualización, scripting y seguridad perimetral.
-      </div>
+      <div class="edu-degree">CFGS · ASIX — Administración de Sistemas en Red</div>
+      <div class="edu-year">SEPT 2023 → JUN 2025</div>
+      <div class="edu-detail">Computer Systems Networking &amp; Telecommunications. Seguridad de redes, Packet Tracer, virtualización, scripting y administración Linux/Windows.</div>
     </div>
     <div class="edu-card fade-up">
       <div class="edu-icon">🌐</div>
       <div class="edu-school">Pàlcam</div>
-      <div class="edu-degree">SMX — Sistemas Microinformáticos y Redes</div>
+      <div class="edu-degree">CFGM · SMX — Sistemas Microinformáticos y Redes</div>
       <div class="edu-year">2021 → 2023</div>
-      <div style="margin-top:0.8rem; font-size:0.8rem; color:var(--text2); line-height:1.6">
-        Base sólida en hardware, redes locales, mantenimiento de equipos y soporte técnico.
-      </div>
-    </div>
-    <div class="edu-card fade-up">
-      <div class="edu-icon">🇬🇧</div>
-      <div class="edu-school">Cambridge English</div>
-      <div class="edu-degree">C1 Advanced English Certificate</div>
-      <div class="edu-year">SEPT 2025</div>
-      <div style="margin-top:0.8rem; font-size:0.8rem; color:var(--text2); line-height:1.6">
-        Nivel avanzado acreditado por Cambridge. Capacidad para trabajar en entornos internacionales y redactar documentación técnica en inglés.
-      </div>
+      <div class="edu-detail">Base sólida en hardware, redes locales, mantenimiento de equipos y soporte técnico.</div>
     </div>
   </div>
 </section>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="section-header fade-up" style="padding:80px 6vw 0">
+<section id="certifications" style="background:var(--bg2)">
+  <div class="section-header fade-up">
     <div>
-      <div class="section-num">// 05_CERTIFICATIONS</div>
+      <div class="section-num">// 06_CERTIFICATIONS</div>
       <h2 class="section-title">Certificaciones <span class="accent">Técnicas</span></h2>
       <p class="section-sub">CREDENCIALES VERIFICADAS</p>
     </div>
     <div class="section-line"></div>
   </div>
-  <div class="certs-grid" style="padding:2rem 6vw 80px">
+  <div class="certs-grid">
     <div class="cert-card fade-up">
       <div class="cert-badge-icon">🔵</div>
       <div>
         <div class="cert-name">CCNA — Cisco Certified Network Associate</div>
         <div class="cert-issuer">CISCO SYSTEMS</div>
-        <div class="cert-date">01 / 06 / 2025</div>
+        <div class="cert-date">01 / 06 / 2025 ✅</div>
       </div>
     </div>
     <div class="cert-card fade-up">
@@ -1209,7 +1072,7 @@
     <div class="cert-card fade-up">
       <div class="cert-badge-icon">🟠</div>
       <div>
-        <div class="cert-name">Qualys: EDR — Endpoint Detection & Response</div>
+        <div class="cert-name">Qualys: EDR — Endpoint Detection &amp; Response</div>
         <div class="cert-issuer">QUALYS</div>
         <div class="cert-date">CERTIFICADO ✅</div>
       </div>
@@ -1223,19 +1086,19 @@
       </div>
     </div>
     <div class="cert-card fade-up">
-      <div class="cert-badge-icon">🇬🇧</div>
-      <div>
-        <div class="cert-name">Cambridge C1 Advanced English</div>
-        <div class="cert-issuer">CAMBRIDGE ENGLISH</div>
-        <div class="cert-date">06 / 09 / 2025</div>
-      </div>
-    </div>
-    <div class="cert-card fade-up">
       <div class="cert-badge-icon">☸️</div>
       <div>
         <div class="cert-name">Qualys: KCS — Kubernetes &amp; Container Security</div>
         <div class="cert-issuer">QUALYS · CERTIFIED SPECIALIST</div>
-        <div class="cert-date">13 / 04 / 2026 &nbsp;·&nbsp; Expira 12/04/2028 ✅</div>
+        <div class="cert-date">13 / 04 / 2026 · Expira 12/04/2028 ✅</div>
+      </div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-badge-icon">🇬🇧</div>
+      <div>
+        <div class="cert-name">Cambridge C1 Advanced English</div>
+        <div class="cert-issuer">CAMBRIDGE ENGLISH</div>
+        <div class="cert-date">06 / 09 / 2025 ✅</div>
       </div>
     </div>
     <div class="cert-card fade-up">
@@ -1243,22 +1106,50 @@
       <div>
         <div class="cert-name">Claude 101 — Certificate of Completion</div>
         <div class="cert-issuer">ANTHROPIC</div>
-        <div class="cert-date">2026 · AI Agents, Claude Code, Connectors &amp; Skills ✅</div>
+        <div class="cert-date">AI Agents · Claude Code · Skills ✅</div>
+      </div>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-badge-icon">🧠</div>
+      <div>
+        <div class="cert-name">AI Fluency: Framework &amp; Foundations</div>
+        <div class="cert-issuer">ANTHROPIC</div>
+        <div class="cert-date">CERTIFICADO ✅</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- LANGUAGES -->
-<section id="languages" style="background:var(--bg2)">
-  <div class="section-header fade-up" style="padding:60px 6vw 0">
+<!-- VOLUNTEERING -->
+<section id="volunteering">
+  <div class="section-header fade-up">
     <div>
-      <div class="section-num">// 06_LANGUAGES</div>
+      <div class="section-num">// 07_VOLUNTEERING</div>
+      <h2 class="section-title">Voluntariado <span class="accent">&amp; Compromiso</span></h2>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="vol-card fade-up">
+    <div class="vol-icon">🤝</div>
+    <div>
+      <div class="vol-role">Voluntario · Servicios Sociales</div>
+      <div class="vol-org">Col·legi Sant Josep de Calasanz</div>
+      <div class="vol-date">NOV 2022 – MAR 2023 · 5 MESES</div>
+      <div class="vol-desc">Recaudación de ayuda alimentaria para personas en situación de vulnerabilidad. Una experiencia que refuerza mi compromiso, responsabilidad y trabajo en equipo. ❤️</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-num">// 08_LANGUAGES</div>
       <h2 class="section-title">Idiomas <span class="accent">&amp; Comunicación</span></h2>
     </div>
     <div class="section-line"></div>
   </div>
-  <div class="lang-grid" style="padding:2rem 6vw 60px">
+  <div class="lang-grid">
     <div class="lang-card fade-up">
       <div class="lang-flag">🏴</div>
       <div class="lang-name">Catalán</div>
@@ -1274,13 +1165,13 @@
     <div class="lang-card fade-up">
       <div class="lang-flag">🇬🇧</div>
       <div class="lang-name">Inglés</div>
-      <div class="lang-level">C1 ADVANCED — CAMBRIDGE CERTIFIED</div>
+      <div class="lang-level">C1 ADVANCED · CAMBRIDGE</div>
       <div class="lang-bar"><div class="lang-fill" style="width:88%"></div></div>
     </div>
     <div class="lang-card fade-up">
       <div class="lang-flag">🇫🇷</div>
       <div class="lang-name">Francés</div>
-      <div class="lang-level">BÁSICO A2</div>
+      <div class="lang-level">BÁSICO · A2</div>
       <div class="lang-bar"><div class="lang-fill" style="width:25%"></div></div>
     </div>
   </div>
@@ -1288,46 +1179,38 @@
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section-header fade-up" style="padding:80px 6vw 0">
+  <div class="section-header fade-up">
     <div>
-      <div class="section-num">// 07_CONTACT</div>
+      <div class="section-num">// 09_CONTACT</div>
       <h2 class="section-title">Contacto <span class="accent">&amp; Disponibilidad</span></h2>
       <p class="section-sub">OPEN_TO_WORK · BARCELONA · REMOTO</p>
     </div>
     <div class="section-line"></div>
   </div>
-  <div class="contact-wrapper" style="padding:2rem 6vw 80px">
+  <div class="contact-wrapper">
     <div class="contact-info fade-up">
       <p class="contact-text">
-        🎯 Busco activamente mi <strong style="color:var(--text)">primer rol en ciberseguridad</strong> — SOC Analyst, Blue Team o posición junior en seguridad. Disponible para <strong style="color:var(--text)">incorporación inmediata</strong> en Barcelona o en remoto.
+        🎯 Busco oportunidades como <strong>SOC Analyst, Blue Team o Ciberseguridad</strong>. Disponible en Barcelona o en remoto. ¿Hablamos? 👇
       </p>
-      <a href="mailto:sergilaraalonso@gmail.com" class="contact-item">
+      <a href="mailto:sergilaraalonso@gmail.com" class="contact-item" id="emailItem">
         <div class="contact-item-icon">📧</div>
-        <div>
-          <span class="contact-item-label">EMAIL</span>
-          <span class="contact-item-value">sergilaraalonso@gmail.com</span>
-        </div>
+        <div><span class="contact-item-label">EMAIL · CLICK PARA COPIAR</span><span class="contact-item-value">sergilaraalonso@gmail.com</span></div>
+      </a>
+      <a href="https://www.linkedin.com/in/sergi-lara/" target="_blank" rel="noopener" class="contact-item">
+        <div class="contact-item-icon">💼</div>
+        <div><span class="contact-item-label">LINKEDIN</span><span class="contact-item-value">in/sergi-lara</span></div>
+      </a>
+      <a href="https://sentinel-globe.com" target="_blank" rel="noopener" class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div><span class="contact-item-label">PROYECTO</span><span class="contact-item-value">sentinel-globe.com</span></div>
       </a>
       <a href="tel:+34671181331" class="contact-item">
         <div class="contact-item-icon">📱</div>
-        <div>
-          <span class="contact-item-label">MÓVIL</span>
-          <span class="contact-item-value">671 18 13 31</span>
-        </div>
+        <div><span class="contact-item-label">MÓVIL</span><span class="contact-item-value">671 18 13 31</span></div>
       </a>
       <div class="contact-item" style="cursor:default">
         <div class="contact-item-icon">📍</div>
-        <div>
-          <span class="contact-item-label">UBICACIÓN</span>
-          <span class="contact-item-value">Barcelona, 08026</span>
-        </div>
-      </div>
-      <div class="contact-item" style="cursor:default">
-        <div class="contact-item-icon">🎓</div>
-        <div>
-          <span class="contact-item-label">ESTADO ACADÉMICO</span>
-          <span class="contact-item-value">Máster Ciberseguridad · CETI-Monlau</span>
-        </div>
+        <div><span class="contact-item-label">UBICACIÓN</span><span class="contact-item-value">Barcelona, 08026</span></div>
       </div>
     </div>
     <div class="contact-terminal fade-up">
@@ -1335,27 +1218,26 @@
         <div class="t-dot t-red"></div>
         <div class="t-dot t-yellow"></div>
         <div class="t-dot t-green"></div>
-        <span style="font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--text2); margin-left:8px">sergi_lara — analyst_profile.json</span>
+        <span style="font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--text2); margin-left:8px">sergi_lara — profile.json</span>
       </div>
       <div class="terminal-body">
         <div class="t-line">{</div>
         <div class="t-line">&nbsp;&nbsp;<span class="p">"name"</span>: <span class="s">"Sergi Lara Alonso"</span>,</div>
         <div class="t-line">&nbsp;&nbsp;<span class="p">"role"</span>: <span class="s">"Cybersecurity Analyst"</span>,</div>
+        <div class="t-line">&nbsp;&nbsp;<span class="p">"current"</span>: <span class="s">"IT Support L2 @ Leadtech"</span>,</div>
+        <div class="t-line">&nbsp;&nbsp;<span class="p">"founder_of"</span>: <span class="s">"Sentinel Globe 🌐"</span>,</div>
         <div class="t-line">&nbsp;&nbsp;<span class="p">"age"</span>: <span class="v">21</span>,</div>
         <div class="t-line">&nbsp;&nbsp;<span class="p">"location"</span>: <span class="s">"Barcelona, ES 📍"</span>,</div>
         <div class="t-line">&nbsp;&nbsp;<span class="p">"status"</span>: <span class="r">"OPEN_TO_WORK 🟢"</span>,</div>
-        <div class="t-line">&nbsp;&nbsp;<span class="p">"specialization"</span>: [</div>
-        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"SOC Operations"</span>,</div>
-        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"SIEM & Monitoring"</span>,</div>
-        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Incident Response"</span>,</div>
-        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Threat Hunting"</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="p">"focus"</span>: [</div>
+        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"SOC Operations"</span>, <span class="s">"SIEM"</span>,</div>
+        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Incident Response"</span>, <span class="s">"Threat Hunting"</span></div>
         <div class="t-line">&nbsp;&nbsp;],</div>
-        <div class="t-line">&nbsp;&nbsp;<span class="p">"certifications"</span>: <span class="v">5</span>,</div>
+        <div class="t-line">&nbsp;&nbsp;<span class="p">"certifications"</span>: <span class="v">8</span>,</div>
         <div class="t-line">&nbsp;&nbsp;<span class="p">"english"</span>: <span class="s">"C1 Cambridge ✅"</span>,</div>
-        <div class="t-line">&nbsp;&nbsp;<span class="p">"remote"</span>: <span class="v">true</span>,</div>
-        <div class="t-line">&nbsp;&nbsp;<span class="p">"contact"</span>: <span class="s">"sergilaraalonso@gmail.com"</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="p">"remote"</span>: <span class="v">true</span></div>
         <div class="t-line">}</div>
-        <div class="t-line" style="margin-top:0.5rem"><span class="p">$</span> <span class="v">// 👆 Copy & use this profile</span></div>
+        <div class="t-line" style="margin-top:0.5rem"><span class="p">$</span> <span class="v">// 👆 Let's connect</span></div>
       </div>
     </div>
   </div>
@@ -1363,66 +1245,302 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">SERGI_LARA © 2025</div>
-  <div class="footer-copy">CYBERSECURITY ANALYST · BARCELONA · CETI-MONLAU</div>
+  <div class="footer-logo">SERGI_LARA © 2026</div>
+  <div class="footer-copy">CYBERSECURITY ANALYST · FOUNDER @ SENTINEL GLOBE · BARCELONA</div>
   <div class="footer-links">
     <a href="mailto:sergilaraalonso@gmail.com">EMAIL</a>
-    <a href="tel:+34671181331">PHONE</a>
+    <a href="https://www.linkedin.com/in/sergi-lara/" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://sentinel-globe.com" target="_blank" rel="noopener">SENTINEL-GLOBE</a>
     <a href="#hero">↑ TOP</a>
   </div>
 </footer>
 
+<a href="#hero" id="totop" aria-label="Volver arriba">▲</a>
+<div id="toast"></div>
+
 <script>
-  // Intersection Observer for fade/slide animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting) {
-        entry.target.classList.add('visible');
+(function(){
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- TOAST ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- HERO TERMINAL TYPING ---------- */
+  var term = document.getElementById('heroTerm');
+  var termLines = [];
+  if(term){
+    var nodes = term.querySelectorAll('.tl');
+    for(var i=0;i<nodes.length;i++){ termLines.push(nodes[i].cloneNode(true)); }
+  }
+  function showTermInstant(){
+    if(!term) return;
+    term.innerHTML='';
+    for(var i=0;i<termLines.length;i++){ term.appendChild(termLines[i].cloneNode(true)); }
+  }
+  function typeTerm(){
+    if(!term){ return; }
+    if(reduced){ showTermInstant(); return; }
+    term.innerHTML='';
+    var idx = 0;
+    function nextLine(){
+      if(idx >= termLines.length){ return; }
+      var src = termLines[idx];
+      var isLast = (idx === termLines.length - 1);
+      idx++;
+      if(isLast){ term.appendChild(src.cloneNode(true)); return; }
+      var line = src.cloneNode(true);
+      var isOutput = line.classList.contains('output');
+      if(isOutput){
+        var full = line.textContent;
+        line.textContent = '';
+        term.appendChild(line);
+        var c = 0;
+        var t = setInterval(function(){
+          c += 2;
+          line.textContent = full.substring(0, c);
+          if(c >= full.length){ clearInterval(t); setTimeout(nextLine, 80); }
+        }, 8);
+      } else {
+        var cmdSpan = line.querySelector('.cmd');
+        var cmdText = cmdSpan ? cmdSpan.textContent : '';
+        if(cmdSpan) cmdSpan.textContent = '';
+        term.appendChild(line);
+        var c2 = 0;
+        var t2 = setInterval(function(){
+          c2++;
+          if(cmdSpan) cmdSpan.textContent = cmdText.substring(0, c2);
+          if(c2 >= cmdText.length){ clearInterval(t2); setTimeout(nextLine, 150); }
+        }, 24);
       }
+    }
+    nextLine();
+  }
+
+  /* ---------- HERO STATS COUNT-UP ---------- */
+  function countUp(scope){
+    var els = scope.querySelectorAll('[data-count]');
+    for(var i=0;i<els.length;i++){
+      (function(el){
+        if(el.getAttribute('data-done')) return;
+        el.setAttribute('data-done','1');
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        if(reduced){ el.textContent = target; return; }
+        var cur = 0;
+        var step = Math.max(1, Math.floor(target / 40));
+        var timer = setInterval(function(){
+          cur += step;
+          if(cur >= target){ cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+      })(els[i]);
+    }
+  }
+
+  /* ---------- BOOT SCREEN ---------- */
+  var boot = document.getElementById('boot');
+  var bootDoneFired = false;
+  function finishBoot(){
+    if(bootDoneFired) return;
+    bootDoneFired = true;
+    try{ sessionStorage.setItem('sla_booted','1'); }catch(e){}
+    if(boot){
+      boot.classList.add('done');
+      setTimeout(function(){ if(boot && boot.parentNode) boot.parentNode.removeChild(boot); }, 550);
+    }
+    typeTerm();
+    countUp(document.getElementById('hero'));
+  }
+  var skipBoot = false;
+  try{ skipBoot = !!sessionStorage.getItem('sla_booted'); }catch(e){}
+  if(!boot || reduced || skipBoot){
+    if(boot && boot.parentNode) boot.parentNode.removeChild(boot);
+    showTermInstant();
+    countUp(document.getElementById('hero'));
+  } else {
+    var bl = document.getElementById('bootlines');
+    var bootMsgs = [
+      '[ <span class="ok">OK</span> ] init sla_cyber.kernel ............ done',
+      '[ <span class="ok">OK</span> ] load threat_intel modules ........ done',
+      '[ <span class="ok">OK</span> ] mount /skills /experience /certs . done',
+      '[ <span class="ok">OK</span> ] secure_channel established ....... done',
+      '<span class="granted">&gt;&gt; ACCESS GRANTED — bienvenido/a 🛡️</span>'
+    ];
+    var bi = 0;
+    var bootInt = setInterval(function(){
+      if(bi >= bootMsgs.length){
+        clearInterval(bootInt);
+        setTimeout(finishBoot, 500);
+        return;
+      }
+      bl.innerHTML += bootMsgs[bi] + '\n';
+      bi++;
+    }, 230);
+    boot.addEventListener('click', function(){
+      clearInterval(bootInt);
+      bl.innerHTML = bootMsgs.join('\n') + '\n';
+      finishBoot();
+    });
+  }
+
+  /* ---------- MATRIX RAIN ---------- */
+  var canvas = document.getElementById('matrix');
+  var hero = document.getElementById('hero');
+  if(canvas && hero && !reduced){
+    var ctx = canvas.getContext('2d');
+    var chars = 'アイウエオカキクケコサシスセソタチツテト01010101SLACYBER';
+    var fontSize = 14;
+    var cols = 0;
+    var drops = [];
+    function resizeMatrix(){
+      canvas.width = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+      cols = Math.floor(canvas.width / fontSize);
+      drops = [];
+      for(var i=0;i<cols;i++){ drops[i] = Math.floor(Math.random() * -50); }
+    }
+    resizeMatrix();
+    window.addEventListener('resize', resizeMatrix);
+    setInterval(function(){
+      ctx.fillStyle = 'rgba(5,10,14,0.12)';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = 'rgba(0,255,136,0.55)';
+      ctx.font = fontSize + 'px monospace';
+      for(var i=0;i<cols;i++){
+        var ch = chars.charAt(Math.floor(Math.random()*chars.length));
+        ctx.fillText(ch, i*fontSize, drops[i]*fontSize);
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){ drops[i] = 0; }
+        drops[i]++;
+      }
+    }, 66);
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.1 });
+  var reveals = document.querySelectorAll('.fade-up, .timeline-item');
+  for(var r=0;r<reveals.length;r++){ observer.observe(reveals[r]); }
+  var tItems = document.querySelectorAll('.timeline-item');
+  for(var ti=0;ti<tItems.length;ti++){ tItems[ti].style.transitionDelay = (ti*0.12)+'s'; }
+  var cards = document.querySelectorAll('.skill-card, .edu-card, .cert-card, .lang-card');
+  for(var ci=0;ci<cards.length;ci++){ cards[ci].style.transitionDelay = ((ci%3)*0.1)+'s'; }
 
-  document.querySelectorAll('.fade-up, .timeline-item').forEach(el => {
-    observer.observe(el);
-  });
+  /* ---------- LANGUAGE BARS ---------- */
+  var langSec = document.querySelector('#languages');
+  if(langSec){
+    var langObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var bars = entry.target.querySelectorAll('.lang-fill');
+          for(var b=0;b<bars.length;b++){
+            (function(bar){
+              var w = bar.style.width;
+              bar.style.width = '0';
+              setTimeout(function(){ bar.style.width = w; }, 100);
+            })(bars[b]);
+          }
+          langObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    langObserver.observe(langSec);
+  }
 
-  // Staggered timeline items
-  document.querySelectorAll('.timeline-item').forEach((item, i) => {
-    item.style.transitionDelay = `${i * 0.15}s`;
-  });
+  /* ---------- PROJECT COUNT-UP ---------- */
+  var proj = document.querySelector('#project');
+  if(proj){
+    var countObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          countUp(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    countObserver.observe(proj);
+  }
 
-  // Staggered skill cards
-  document.querySelectorAll('.skill-card, .edu-card, .cert-card, .lang-card').forEach((item, i) => {
-    item.style.transitionDelay = `${(i % 3) * 0.1}s`;
-  });
+  /* ---------- GLOBE PINGS ---------- */
+  var globe = document.getElementById('globe');
+  if(globe && !reduced){
+    setInterval(function(){
+      var ping = document.createElement('div');
+      ping.className = 'ping';
+      ping.style.left = (15 + Math.random() * 130) + 'px';
+      ping.style.top = (15 + Math.random() * 130) + 'px';
+      globe.appendChild(ping);
+      setTimeout(function(){ if(ping.parentNode) ping.parentNode.removeChild(ping); }, 2000);
+    }, 900);
+  }
 
-  // Language bars animation
-  const langObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting) {
-        entry.target.querySelectorAll('.lang-fill').forEach(bar => {
-          const w = bar.style.width;
-          bar.style.width = '0';
-          setTimeout(() => { bar.style.width = w; }, 100);
-        });
+  /* ---------- SCROLL: PROGRESS + NAV + TOTOP ---------- */
+  var progress = document.getElementById('progress');
+  var totop = document.getElementById('totop');
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    if(progress) progress.style.width = pct + '%';
+    if(totop){
+      if(h.scrollTop > 600) totop.classList.add('show');
+      else totop.classList.remove('show');
+    }
+    var current = '';
+    for(var s=0;s<sections.length;s++){
+      if(window.scrollY >= sections[s].offsetTop - 120) current = sections[s].getAttribute('id');
+    }
+    for(var n=0;n<navLinks.length;n++){
+      navLinks[n].style.color = navLinks[n].getAttribute('href') === ('#'+current) ? 'var(--green)' : '';
+    }
+  }, { passive:true });
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger = document.getElementById('burger');
+  var mmenu = document.getElementById('mmenu');
+  var mclose = document.getElementById('mclose');
+  if(burger && mmenu){
+    burger.addEventListener('click', function(){ mmenu.classList.add('open'); });
+    if(mclose) mclose.addEventListener('click', function(){ mmenu.classList.remove('open'); });
+    var mlinks = mmenu.querySelectorAll('a');
+    for(var m=0;m<mlinks.length;m++){
+      mlinks[m].addEventListener('click', function(){ mmenu.classList.remove('open'); });
+    }
+  }
+
+  /* ---------- EMAIL COPY ---------- */
+  var emailItem = document.getElementById('emailItem');
+  if(emailItem && navigator.clipboard){
+    emailItem.addEventListener('click', function(){
+      navigator.clipboard.writeText('sergilaraalonso@gmail.com').then(function(){
+        toast('📋 Email copiado al portapapeles');
+      }).catch(function(){});
+    });
+  }
+
+  /* ---------- EASTER EGG ---------- */
+  var konami = [38,38,40,40,37,39,37,39,66,65];
+  var kpos = 0;
+  document.addEventListener('keydown', function(e){
+    if(e.keyCode === konami[kpos]){
+      kpos++;
+      if(kpos === konami.length){
+        kpos = 0;
+        toast('🎮 GOD MODE DESBLOQUEADO — contrátame: sergilaraalonso@gmail.com 😎');
       }
-    });
-  }, { threshold: 0.3 });
-  document.querySelector('#languages') && langObserver.observe(document.querySelector('#languages'));
-
-  // Typing effect for hero terminal (already static but add cursor blink)
-  // Active nav link on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if(window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--green)' : '';
-    });
+    } else { kpos = 0; }
   });
+})();
 </script>
 </body>
 </html>
