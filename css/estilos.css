@@ -1,0 +1,187 @@
+/* Archivo: tipografía libre (SIL OFL 1.1), servida desde la propia web */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+/* Rojo = ataque, azul = defensa. Se usan siempre con ese significado. */
+:root {
+  --azul: #1d3acc;
+  --azul-noche: #101f73;
+  --azul-claro: #e6eaff;
+  --rojo: #d8262c;
+  --tinta: #11152b;
+  --suave: #525873;
+  --linea: #d5d9e8;
+  --margen: max(5vw, 20px, calc(50vw - 620px));
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 "Archivo", "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+h1, h2 { font-stretch: 114%; font-weight: 720; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 6.2vw, 5.6rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); }
+h3 { font-size: 1.15rem; line-height: 1.3; font-weight: 680; }
+
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.saltar { position: absolute; left: -999px; z-index: 2; padding: 12px 18px; background: #fff; color: var(--tinta); }
+.saltar:focus { left: 12px; top: 12px; }
+
+.boton {
+  display: inline-block; padding: 13px 24px; background: #fff; color: var(--azul);
+  font-weight: 680; text-decoration: none; transition: background .15s, color .15s;
+}
+.boton:hover { background: var(--tinta); color: #fff; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.enlace { padding: 10px 0; font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.enlace:hover { text-decoration-thickness: 3px; }
+
+/* Portada */
+.portada {
+  display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, min(42vw, 640px));
+  min-height: min(88vh, 760px); background: var(--azul); color: #fff;
+}
+.portada nav { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 22px var(--margen); }
+.portada nav a { padding: 10px 0; text-decoration: none; font-weight: 550; }
+.portada nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.presentacion { align-self: center; display: grid; gap: 22px; padding: 24px var(--margen) 56px; }
+.presentacion p { max-width: 34em; }
+.presentacion .lema { max-width: 20em; font-size: clamp(1.3rem, 2.1vw, 1.75rem); line-height: 1.3; font-weight: 600; }
+.presentacion .acciones { margin-top: 10px; }
+.retrato { grid-column: 2; grid-row: 1 / 3; position: relative; overflow: hidden; }
+.retrato img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 20%; }
+
+/* Secciones */
+section { padding: clamp(56px, 8vw, 112px) var(--margen); }
+section > *, footer > * { max-width: 1240px; margin-inline: auto; }
+section + section:not(.sentinel) { border-top: 1px solid var(--linea); }
+.sentinel + section { border-top: 0 !important; }
+section > h2 { margin-bottom: clamp(26px, 3.4vw, 44px); }
+
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; margin-bottom: 48px; }
+
+/* Cronología del ataque */
+.cronologia { width: 100%; border-collapse: collapse; }
+.cronologia th { padding: 0 24px 12px 0; text-align: left; font-weight: 680; vertical-align: bottom; }
+.cronologia .ataque { color: var(--rojo); }
+.cronologia .defensa { color: var(--azul); }
+.cronologia td { padding: 15px 24px 15px 0; border-top: 1px solid var(--linea); line-height: 1.4; }
+.cronologia td:first-child { width: 5.5rem; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cronologia td:nth-child(2) { width: 32%; }
+.cronologia td:nth-child(3) { width: 32%; }
+.cronologia td:last-child { padding-right: 0; }
+.nivel {
+  display: block; min-width: 2.6em; padding: 6px 10px; background: var(--azul); color: #fff;
+  text-align: right; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.n8 { width: 53.3%; } .n10 { width: 66.7%; } .n12 { width: 80%; } .n14 { width: 93.3%; } .n15 { width: 100%; }
+.final td { font-weight: 680; }
+
+.hallazgos { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 32px 56px; margin-top: 56px; }
+.hallazgos h3 { margin-bottom: 8px; }
+.cifra { font-size: clamp(3rem, 5.4vw, 4.6rem); font-stretch: 114%; font-weight: 740; line-height: 1; letter-spacing: -.03em; color: var(--azul); margin-bottom: 14px; }
+
+/* Sentinel Globe */
+.sentinel {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 64px; align-items: center;
+  padding-right: 0; background: var(--azul-noche); color: #fff; overflow: hidden;
+}
+.sentinel > * { margin: 0; max-width: none; }
+.sentinel .texto { display: grid; gap: 18px; justify-items: start; max-width: 32rem; justify-self: end; }
+.sentinel ul { display: grid; gap: 6px; padding-left: 1.1em; list-style: disc; }
+.sentinel .tecnica { font-weight: 600; }
+.sentinel .boton { color: var(--azul-noche); margin-top: 8px; }
+.sentinel .boton:hover { background: var(--azul-claro); }
+.captura img { width: 100%; min-height: 420px; object-fit: cover; object-position: left center; }
+
+/* Experiencia y formación */
+.puestos li { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 6px 48px; padding: 24px 0; border-top: 1px solid var(--linea); }
+.puestos li:first-child { border-top: 0; padding-top: 0; }
+.puestos p { max-width: 42em; }
+.puestos h3 { font-size: 1.3rem; }
+.puestos h3 + p { margin-top: 8px; }
+.puestos h3 span { display: block; font-size: 1.0625rem; font-weight: 500; color: var(--suave); }
+.fecha { color: var(--suave); line-height: 1.45; padding-top: 3px; }
+.actual .fecha { color: var(--azul); font-weight: 680; }
+
+/* Certificaciones */
+#certificaciones { background: var(--azul-claro); border: 0; }
+#certificaciones + section { border-top: 0; }
+.grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; }
+.grupos h3, .lateral h3 { color: var(--azul); margin-bottom: 14px; }
+.grupos ul + h3, .lateral ul + h3 { margin-top: 36px; }
+.grupos ul, .lateral ul { display: grid; gap: 16px; }
+.grupos li, .lateral li { line-height: 1.45; }
+.grupos strong, .lateral strong { display: block; font-weight: 680; }
+
+/* Herramientas */
+dl.herramientas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 56px; }
+dt { font-weight: 680; margin-bottom: 4px; }
+
+.estudios { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 48px 72px; }
+.estudios .puestos li { grid-template-columns: 11rem minmax(0, 1fr); }
+
+/* Contacto */
+footer { padding: clamp(64px, 9vw, 120px) var(--margen) 40px; background: var(--azul); color: #fff; }
+footer h2 { margin-bottom: 18px; }
+footer > p:not(.correo, .acciones, .nota) { max-width: 1240px; padding-right: max(0px, calc(100% - 40rem)); }
+.correo { margin-block: 34px 22px; font-size: clamp(1.25rem, 4.2vw, 3rem); font-stretch: 108%; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.correo a { text-decoration-thickness: 2px; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.correo a:hover { text-decoration-thickness: 5px; }
+.nota { margin-top: 72px; font-size: .94rem; }
+
+@media (max-width: 900px) {
+  .intro, .hallazgos, .estudios { grid-template-columns: minmax(0, 1fr); }
+  .grupos, dl.herramientas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sentinel { grid-template-columns: minmax(0, 1fr); }
+  .sentinel .texto { justify-self: start; padding-right: var(--margen); }
+  .captura img { min-height: 0; aspect-ratio: 16 / 11; }
+}
+
+@media (max-width: 720px) {
+  .portada { grid-template: auto auto auto / minmax(0, 1fr); min-height: 0; }
+  .portada nav { gap: 0 20px; padding-block: 12px; font-size: 1rem; }
+  .retrato { grid-column: 1; grid-row: 2; height: min(96vw, 460px); }
+  .retrato img { object-position: 50% 15%; }
+  .presentacion { padding-top: 32px; gap: 18px; }
+  .puestos li, .estudios .puestos li { grid-template-columns: minmax(0, 1fr); }
+  .grupos, dl.herramientas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+  /* La tabla pasa a fichas: minuto a la izquierda, ataque y defensa apilados */
+  .cronologia thead { display: none; }
+  .cronologia tr { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--linea); }
+  .cronologia td, .cronologia td:nth-child(n) { width: auto; padding: 0; border: 0; }
+  .cronologia td:first-child { grid-row: 1 / 4; }
+  .cronologia td:nth-child(2) { color: var(--rojo); font-weight: 600; }
+  .cronologia td:nth-child(3) { margin-top: 4px; }
+  .cronologia td:nth-child(4) { margin-top: 10px; }
+  .nivel::before { content: "Alerta "; font-weight: 500; }
+  .nivel::after { content: " de 15"; font-weight: 500; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+@media print {
+  .portada, .sentinel, footer { background: #fff; color: #000; min-height: 0; }
+  .portada nav, .captura, .boton { display: none; }
+}
